@@ -4,105 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Y7 Term 1 Test</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f4;--surface:#fff;--ink:#272d34;--soft:#56606b;--muted:#6b7480;--line:#d5dbe2;--primary:#2f5d8a;--primary-d:#244a6f;
- --ok:#2e7350;--okbg:#e4f1e9;--bad:#9f4239;--badbg:#f7e8e6;--warnbg:#fbf3df;--code:#20252c;--core:#4f7a5a;--ext:#5b7fa6;--chal:#8a5a8f}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Phetsarath";src:url(fonts/phetsarath-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Phetsarath";src:url(fonts/phetsarath-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1f2933;--soft:#4b5563;--muted:#5f6b7a;--primary:#34558b;--primary-d:#294470;--ok:#256b47;--okbg:rgba(214,240,225,.8);--bad:#93372e;
+ --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.72);--edge:rgba(255,255,255,.65);--shadow:0 8px 32px rgba(52,70,110,.13);--blur:blur(14px) saturate(140%);
+ --core:#4f7d5c;--ext:#4e73a3;--chal:#86588c;--code:#1f2530}
 *{box-sizing:border-box}
 html.s1{font-size:112.5%}html.s2{font-size:125%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:1.0625rem;line-height:1.55}
-button,input,textarea,select{font:inherit;color:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Atkinson Hyperlegible","Phetsarath",Verdana,sans-serif;font-size:1.0625rem;line-height:1.55;
+ background:#dfe6f0 linear-gradient(135deg,#d7e3f4 0%,#e9def0 45%,#d9eee6 100%) fixed}
+.blob{position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55}
+.b1{width:420px;height:420px;background:radial-gradient(circle at 30% 30%,#a9c2ea,#8fb0e0);top:-120px;left:-120px}
+.b2{width:360px;height:360px;background:radial-gradient(circle at 30% 30%,#d4b8e3,#bd9bd6);bottom:-100px;right:-80px}
+.b3{width:260px;height:260px;background:radial-gradient(circle at 30% 30%,#b5e0cc,#93cdb2);top:45%;left:60%}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #e0a23a;outline-offset:2px}
-.wrap{max-width:940px;margin:0 auto;padding:0 16px}
-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+:focus-visible{outline:3px solid #d08a1e;outline-offset:2px}
+.lo{display:none;font-family:"Phetsarath","Atkinson Hyperlegible",sans-serif;color:var(--soft);font-size:.95em;font-weight:400;line-height:1.7;margin-top:2px}
+body.lao .lo{display:block}
+.glass{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.6);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--edge)}
 .hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700}
 .logo i{font-style:normal;background:var(--primary);color:#fff;border-radius:10px;padding:6px 8px;font-size:.85rem}
 nav.secs{display:flex;gap:4px;flex-wrap:wrap}
 nav.secs button{border:0;background:none;border-radius:10px;padding:8px 11px;min-height:44px;font-weight:700;color:var(--soft)}
-nav.secs button[aria-current="step"]{background:#e3eaf2;color:var(--ink)}
-nav.secs button .d{color:var(--ok)}
-.hright{margin-left:auto;display:flex;gap:10px;align-items:center}
+nav.secs button[aria-current="step"]{background:var(--glass2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+nav.secs .d{color:var(--ok)}
+.hright{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .clock{font-weight:700;color:var(--soft);white-space:nowrap}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:var(--surface);padding:6px 10px;min-height:40px;min-width:40px;font-weight:700;color:var(--soft)}
-.seg button+button{border-left:1px solid var(--line)}
+.seg{display:flex;border:1px solid rgba(255,255,255,.8);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.5)}
+.seg button{border:0;background:none;padding:6px 10px;min-height:40px;min-width:40px;font-weight:700;color:var(--soft)}
+.seg button+button{border-left:1px solid rgba(255,255,255,.8)}
 .seg button[aria-pressed="true"]{background:var(--primary);color:#fff}
 main{padding:22px 0 70px}
-h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}
-h2{font-size:1.4rem;margin:0 0 4px}
-h3{font-size:1.1rem;margin:0}
-p{margin:0 0 10px}
-.muted{color:var(--muted)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
-.btn{border:2px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:12px;padding:10px 18px;font-weight:700;min-height:48px}
-.btn.primary{background:var(--primary);color:#fff}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.4rem;margin:0 0 4px}h3{font-size:1.1rem;margin:0}
+p{margin:0 0 8px}.muted{color:var(--muted)}
+.panel{padding:18px 20px;margin-bottom:16px}
+.btn{border:2px solid var(--primary);background:rgba(255,255,255,.7);color:var(--primary);border-radius:12px;padding:10px 18px;font-weight:700;min-height:48px}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 6px 18px rgba(52,85,139,.3)}
 .btn.primary:hover{background:var(--primary-d)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.small{min-height:40px;padding:6px 12px;font-size:.92rem}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.says{display:inline-flex;gap:6px;flex-wrap:wrap}
+.say{border:1px solid var(--edge);background:rgba(255,255,255,.7);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;color:var(--soft);min-height:36px}
+.say[aria-pressed="true"]{background:var(--ink);color:#fff}
 .field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;max-width:380px}
 .field label{font-weight:700}
-.field input{border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+.field input{border:1px solid rgba(80,100,140,.35);background:rgba(255,255,255,.8);border-radius:10px;padding:10px 12px;min-height:46px}
 .err{color:var(--bad);font-weight:700;font-size:.92rem;min-height:1.2em}
 .check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px}
 .check input{width:22px;height:22px;margin-top:2px;flex:none}
-.levels{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
-.lv{font-size:.8rem;font-weight:700;border-radius:8px;padding:3px 9px;color:#fff}
+.lv{font-size:.8rem;font-weight:700;border-radius:8px;padding:3px 9px;color:#fff;display:inline-flex;gap:4px;align-items:center}
 .lv.core{background:var(--core)}.lv.ext{background:var(--ext)}.lv.chal{background:var(--chal)}
-.q{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--core);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.q{padding:16px 18px;margin-bottom:14px;border-left:6px solid var(--core)}
 .q.ext{border-left-color:var(--ext)}.q.chal{border-left-color:var(--chal)}
-.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.qh .id{font-weight:700}
-.qh .mk{color:var(--muted);font-size:.9rem}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qh .id{font-weight:700}.qh .mk{color:var(--muted);font-size:.9rem}.qh .says{margin-left:auto}
+.qt{font-size:1.06rem;font-weight:700}
+.guide{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.6);border:1px dashed rgba(80,100,140,.35);border-radius:10px;padding:3px 10px;font-size:.88rem;color:var(--soft);margin:6px 0 2px}
+.guide .lo{display:none}body.lao .guide .lo{display:inline;margin-left:6px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.opt{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;text-align:left;font-weight:700;min-height:50px}
-.opt[aria-pressed="true"]{border-color:var(--primary);background:#e5edf6}
-.opt.mono,.mono{font-family:Consolas,"Courier New",monospace}
-.mrow{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef1f4}
+.opt{border:1.5px solid rgba(80,100,140,.25);background:rgba(255,255,255,.72);border-radius:12px;padding:10px 14px;text-align:left;font-weight:700;min-height:50px}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt[aria-pressed="true"]{border:2px solid var(--primary);background:rgba(214,226,246,.95)}
+.opt .lo{font-weight:400}
+.mono{font-family:Consolas,"Courier New",monospace}
+.mrow{display:grid;grid-template-columns:minmax(170px,1fr) 2fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.7)}
 .mrow:first-of-type{border-top:0}
-.mrow .item{font-weight:700}
+.item{display:flex;gap:10px;align-items:center;font-weight:700}
+.item .ic{font-size:1.6rem;line-height:1;flex:none}
 .mopts{display:flex;flex-wrap:wrap;gap:6px}
 .mopts .opt{min-height:42px;padding:6px 12px;font-size:.95rem}
 pre.code{background:var(--code);color:#e6e9ee;border-radius:12px;padding:12px 14px;margin:10px 0 0;font:.95rem/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word}
 pre.code .k{color:#c3b5ff;font-weight:700}pre.code .s{color:#9fdcb6}pre.code .f{color:#8fd0ff}pre.code .c{color:#98a2b3}pre.code .n{color:#ffc78a}
-textarea.ans{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
-textarea.pseudo{font-family:Consolas,"Courier New",monospace}
+.vis{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.card{background:rgba(255,255,255,.75);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;max-width:640px}
+.card .ic{font-size:2rem;line-height:1}
+.card.email{flex-direction:column;gap:4px;border-left:5px solid #c25d4e}
+.chatb{background:#e2ecff;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:420px;font-weight:700}
+.post{background:#fff;border:1px solid #dde3ea;border-radius:14px;padding:10px 12px;max-width:340px}
+.post .del{display:inline-block;margin-top:6px;background:#f3e3e1;color:var(--bad);border-radius:8px;padding:2px 8px;font-size:.85rem;font-weight:700}
+.flow{display:block;max-width:100%;height:auto}
+textarea.ans{width:100%;min-height:150px;border:1px solid rgba(80,100,140,.35);background:rgba(255,255,255,.85);border-radius:12px;padding:10px 12px;resize:vertical;font-family:Consolas,"Courier New",monospace}
 .tlabel{font-weight:700;display:block;margin:10px 0 4px}
 .olist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
-.olist li{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-weight:700;background:#fafbfc}
-.olist li .t{flex:1}
-.olist li .n{color:var(--muted);width:1.4em}
-.olist button{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:44px;min-height:40px}
-.msg{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin:10px 0}
-.flow{display:block;max-width:100%;height:auto;margin-top:8px}
-.ed{border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.olist li{display:flex;gap:8px;align-items:center;border:1px solid rgba(80,100,140,.25);border-radius:12px;padding:6px 6px 6px 12px;font-weight:700;background:rgba(255,255,255,.75)}
+.olist li .t{flex:1;min-width:0}.olist li .n{color:var(--muted);width:1.6em}.olist li .ic{font-size:1.3rem}
+.olist li .t.mono{white-space:pre-wrap;word-break:break-word}
+.olist button{border:1px solid rgba(80,100,140,.3);background:#fff;border-radius:10px;min-width:44px;min-height:40px}
+.ed{border:1px solid rgba(80,100,140,.35);border-radius:12px;overflow:hidden;margin-top:6px;background:#fff}
 .ed textarea{width:100%;min-height:230px;border:0;padding:12px 14px;font:.95rem/1.6 Consolas,"Courier New",monospace;resize:vertical;tab-size:4;white-space:pre;outline:none}
 .shell{background:var(--code);color:#e6e9ee;border-radius:12px;padding:10px 14px;font:.92rem/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:70px;max-height:260px;overflow:auto;margin-top:10px;word-break:break-word}
 .shell .in{color:#8fd0ff}.shell .er{color:#ff9a9a}.shell .ok{color:#9fe3b8}.shell .nt{color:#98a2b3;font-style:italic}
 .shell input{background:transparent;border:0;border-bottom:1.5px solid #8fd0ff;color:#8fd0ff;font:inherit;width:14ch;outline:none}
-.key{display:none;margin-top:10px;background:#fff6dd;border:1.5px dashed #c99a2e;border-radius:12px;padding:10px 14px;font-size:.95rem}
+.steps3{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.steps3 span{background:rgba(255,255,255,.75);border:1px solid var(--edge);border-radius:12px;padding:6px 12px;font-weight:700}
+.key{display:none;margin-top:10px;background:rgba(255,244,214,.92);border:1.5px dashed #c99a2e;border-radius:12px;padding:10px 14px;font-size:.95rem}
 body.teacher .key{display:block}
-.tpanel{display:none}
-body.teacher .tpanel{display:block}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#f1f4f7}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0;background:rgba(255,255,255,.7)}
+th,td{border:1px solid rgba(80,100,140,.25);padding:6px 8px;text-align:left;vertical-align:top}th{background:rgba(255,255,255,.85)}
 .sumlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
-.sumlist li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
-.sumlist .todo{color:var(--bad);font-weight:700}
-.sumlist .ok{color:var(--ok);font-weight:700}
+.sumlist li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.75);border:1px solid var(--edge);border-radius:10px;padding:8px 12px}
+.sumlist .todo{color:var(--bad);font-weight:700}.sumlist .ok{color:var(--ok);font-weight:700}
 .sent{background:var(--okbg);border-radius:14px;padding:16px 18px}
-@media (max-width:700px){.opts{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}h1{font-size:1.5rem}.hright{margin-left:0}}
+ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,header{background:rgba(255,255,255,.9)}}
+@media (max-width:720px){header{position:static}.opts{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}h1{font-size:1.5rem}.hright{margin-left:0}.qh .says{margin-left:0}.blob{display:none}}
+@media (prefers-reduced-motion:no-preference){.opt,.btn{transition:background .15s,border-color .15s}}
 </style>
 </head>
 <body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
 <header><div class="wrap hrow">
   <div class="logo"><i>GIS</i><span>Y7 Term 1 Test</span></div>
   <nav class="secs" id="nav" aria-label="Test sections"></nav>
   <div class="hright"><span class="clock" id="clock"></span>
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en">English</button><button data-lang="lo">English + ລາວ</button></div>
     <div class="seg" role="group" aria-label="Text size"><button data-size="0" aria-label="Normal text">A</button><button data-size="1" aria-label="Bigger text">A+</button><button data-size="2" aria-label="Biggest text">A++</button></div></div>
 </div></header>
 <main class="wrap" id="view"></main>
@@ -111,124 +134,71 @@ th{background:#f1f4f7}
 "use strict";
 const SHEET_URL="https://script.google.com/macros/s/AKfycbwUrLnXjM_bDseaTCzHlZ_U-plyEvTrtwLpZF8KSN8JcE7ukzz4FXTJPXxul6LUSNOdzQ/exec";
 const MINUTES=70;
+const DATA={"sections": [{"id": "A", "title": ["Thinking and planning", "ການຄິດ ແລະ ການວາງແຜນ"], "intro": ["Computational thinking and the design project.", "ການຄິດແບບຄອມພິວເຕີ ແລະ ໂຄງການອອກແບບ."], "qs": [{"id": "A1", "lv": "core", "m": 4, "type": "match", "text": ["Match each example to the thinking skill it shows.", "ຈັບຄູ່ແຕ່ລະຕົວຢ່າງກັບທັກສະການຄິດທີ່ມັນສະແດງ."], "items": [["🏃", ["Splitting a sports day into races, food and prizes", "ແບ່ງງານກິລາອອກເປັນ ການແລ່ນ, ອາຫານ ແລະ ລາງວັນ"]], ["❓", ["Noticing that every quiz question does the same thing: ask, check, reply", "ສັງເກດວ່າທຸກຄຳຖາມ quiz ເຮັດຄືກັນ: ຖາມ, ກວດ, ຕອບ"]], ["🚌", ["A bus map that shows only the stops", "ແຜນທີ່ລົດເມທີ່ສະແດງແຕ່ບ່ອນຈອດ"]], ["🍚", ["Wash the rice, soak it, steam it, serve it", "ລ້າງເຂົ້າ, ແຊ່, ໜຶ້ງ, ແລ້ວຕັກ"]]], "opts": [["Decomposition", "Decomposition"], ["Pattern recognition", "Pattern recognition"], ["Abstraction", "Abstraction"], ["Algorithm", "Algorithm"]], "oord": [1, 2, 0, 3]}, {"id": "A2", "lv": "core", "m": 1, "type": "mcq", "card": "brief", "text": ["What is the purpose of this program?", "ຈຸດປະສົງຂອງໂປຣແກຣມນີ້ແມ່ນຫຍັງ?"], "opts": [["To help new pupils find places in the school", "ເພື່ອຊ່ວຍນັກຮຽນໃໝ່ຊອກຫາບ່ອນຕ່າງໆໃນໂຮງຮຽນ"], ["To teach pupils how to type fast", "ເພື່ອສອນນັກຮຽນພິມໄວ"], ["To store pupils' passwords", "ເພື່ອເກັບລະຫັດຜ່ານຂອງນັກຮຽນ"], ["To play music at break time", "ເພື່ອເປີດເພງຕອນພັກ"]], "ord": [2, 1, 0, 3]}, {"id": "A3", "lv": "core", "m": 1, "type": "mcq", "card": "brief", "text": ["What is the best way to find the requirements for this program?", "ວິທີທີ່ດີທີ່ສຸດເພື່ອຊອກຫາສິ່ງທີ່ໂປຣແກຣມນີ້ຕ້ອງມີແມ່ນຫຍັງ?"], "opts": [["Ask some new pupils what they need, with a short survey", "ຖາມນັກຮຽນໃໝ່ບາງຄົນວ່າເຂົາຕ້ອງການຫຍັງ ດ້ວຍແບບສອບຖາມສັ້ນໆ"], ["Guess what new pupils want", "ເດົາວ່ານັກຮຽນໃໝ່ຕ້ອງການຫຍັງ"], ["Copy a friend's program", "ກັອບປີ້ໂປຣແກຣມຂອງໝູ່"], ["Ask the computer", "ຖາມຄອມພິວເຕີ"]], "ord": [1, 2, 3, 0]}, {"id": "A4", "lv": "ext", "m": 2, "type": "order", "text": ["Put the steps of the design project in order. Use the arrows to move a step up or down.", "ຮຽງຂັ້ນຕອນຂອງໂຄງການອອກແບບ. ໃຊ້ລູກສອນເພື່ອຍ້າຍຂັ້ນຕອນຂຶ້ນ ຫຼື ລົງ."], "items": [["📋", ["Read the brief", "ອ່ານ brief"]], ["🗣️", ["Survey the users", "ສອບຖາມຜູ້ໃຊ້"]], ["📝", ["Write the requirements", "ຂຽນສິ່ງທີ່ຕ້ອງມີ"]], ["🗺️", ["Plan with pseudocode and a flowchart", "ວາງແຜນດ້ວຍ pseudocode ແລະ flowchart"]], ["💻", ["Build it in Python", "ສ້າງມັນໃນ Python"]], ["🧪", ["Test every branch", "ທົດສອບທຸກ branch"]]], "dord": [1, 3, 4, 5, 2, 0], "key": null}, {"id": "A5a", "lv": "chal", "m": 1, "type": "mcq", "card": "brief", "text": ["Which one is a competing consideration (a trade-off) for this program?", "ອັນໃດແມ່ນສິ່ງທີ່ຕ້ອງຊັ່ງນໍ້າໜັກ (trade-off) ສຳລັບໂປຣແກຣມນີ້?"], "opts": [["More places make it more useful, but it takes longer to read", "ມີບ່ອນຫຼາຍຂຶ້ນ ເຮັດໃຫ້ມີປະໂຫຍດຫຼາຍຂຶ້ນ, ແຕ່ໃຊ້ເວລາອ່ານດົນຂຶ້ນ"], ["The program must use Python", "ໂປຣແກຣມຕ້ອງໃຊ້ Python"], ["The school has a library", "ໂຮງຮຽນມີຫ້ອງສະໝຸດ"], ["Python has an error called NameError", "Python ມີ error ທີ່ເອີ້ນວ່າ NameError"]], "ord": [1, 2, 3, 0]}, {"id": "A5b", "lv": "chal", "m": 1, "type": "mcq", "text": ["New pupils say they want quick answers. Which choice fits the users best?", "ນັກຮຽນໃໝ່ບອກວ່າເຂົາຕ້ອງການຄຳຕອບໄວ. ທາງເລືອກໃດເໝາະກັບຜູ້ໃຊ້ທີ່ສຸດ?"], "opts": [["Keep the answers short, because the users want them quick", "ເຮັດໃຫ້ຄຳຕອບສັ້ນ ເພາະຜູ້ໃຊ້ຕ້ອງການຄຳຕອບໄວ"], ["Add as many places as possible, even if it is slow", "ເພີ່ມບ່ອນໃຫ້ຫຼາຍທີ່ສຸດ ເຖິງວ່າຈະຊ້າ"], ["Make the answers long so they look clever", "ເຮັດໃຫ້ຄຳຕອບຍາວ ເພື່ອໃຫ້ເບິ່ງສະຫຼາດ"], ["Don't ask the users anything", "ບໍ່ຕ້ອງຖາມຜູ້ໃຊ້ຫຍັງເລີຍ"]], "ord": [2, 0, 3, 1]}]}, {"id": "B", "title": ["Flowcharts and pseudocode", "Flowchart ແລະ pseudocode"], "intro": ["Shapes, tracing, iteration and designing an algorithm.", "ຮູບຮ່າງ, ການ trace, iteration ແລະ ການອອກແບບ algorithm."], "qs": [{"id": "B1", "lv": "core", "m": 4, "type": "match", "text": ["What does each flowchart shape mean?", "ຮູບຮ່າງ flowchart ແຕ່ລະອັນໝາຍເຖິງຫຍັງ?"], "items": [["shape0", ["Shape 1", "ຮູບທີ 1"]], ["shape1", ["Shape 2", "ຮູບທີ 2"]], ["shape2", ["Shape 3", "ຮູບທີ 3"]], ["shape3", ["Shape 4", "ຮູບທີ 4"]]], "opts": [["Start or end", "ເລີ່ມ ຫຼື ຈົບ"], ["Input or output", "Input ຫຼື output"], ["Process (do something)", "ການດຳເນີນການ (ເຮັດບາງຢ່າງ)"], ["Decision (yes or no)", "ການຕັດສິນໃຈ (ແມ່ນ ຫຼື ບໍ່)"]], "oord": [3, 1, 0, 2]}, {"id": "B2", "lv": "core", "m": 3, "type": "match", "text": ["Trace this pseudocode. What is the output for each mark?", "Trace pseudocode ນີ້. Output ສຳລັບແຕ່ລະຄະແນນແມ່ນຫຍັງ?"], "code": "INPUT mark\nIF mark >= 80 THEN\n    OUTPUT \"Excellent\"\nELSE IF mark >= 50 THEN\n    OUTPUT \"Pass\"\nELSE\n    OUTPUT \"Try again\"\nEND IF", "lang": "pseudo", "items": [["🔢", ["mark = 85", "mark = 85"]], ["🔢", ["mark = 50", "mark = 50"]], ["🔢", ["mark = 49", "mark = 49"]]], "opts": [["Excellent", "Excellent"], ["Pass", "Pass"], ["Try again", "Try again"]], "mono": 1, "oord": [1, 2, 0]}, {"id": "B3a", "lv": "core", "m": 1, "type": "mcq", "fig": "iter", "text": ["Look at this flowchart. The arrow that goes back up creates which control structure?", "ເບິ່ງ flowchart ນີ້. ລູກສອນທີ່ກັບຂຶ້ນໄປເທິງ ສ້າງ control structure ແບບໃດ?"], "opts": [["Iteration (repeat)", "Iteration (ເຮັດຊ້ຳ)"], ["Selection (choose)", "Selection (ເລືອກ)"], ["Sequence (in order)", "Sequence (ຕາມລຳດັບ)"], ["Input", "Input"]], "ord": [0, 2, 3, 1]}, {"id": "B3b", "lv": "core", "m": 1, "type": "mcq", "text": ["In the same flowchart, how many times is \"Hip hip hooray!\" output?", "ໃນ flowchart ດຽວກັນ, \"Hip hip hooray!\" ຖືກ output ຈັກເທື່ອ?"], "opts": [["3", "3"], ["1", "1"], ["2", "2"], ["4", "4"]], "ord": [2, 1, 0, 3]}, {"id": "B4", "lv": "core", "m": 3, "type": "text", "pseudo": 1, "ph": "e.g. INPUT ...", "text": ["Write pseudocode for this algorithm: ask for the temperature. If it is 30 or more, output \"Hot day\". Otherwise, output \"Nice day\".", "ຂຽນ pseudocode ສຳລັບ algorithm ນີ້: ຖາມອຸນຫະພູມ. ຖ້າມັນ 30 ຫຼື ຫຼາຍກວ່າ, output \"Hot day\". ຖ້າບໍ່ດັ່ງນັ້ນ, output \"Nice day\"."]}, {"id": "B5", "lv": "ext", "m": 3, "type": "match", "fig": "blank", "text": ["Complete the flowchart for the same algorithm. Choose what goes in each blank.", "ເຮັດ flowchart ຂອງ algorithm ດຽວກັນໃຫ້ສຳເລັດ. ເລືອກສິ່ງທີ່ໃສ່ໃນແຕ່ລະບ່ອນຫວ່າງ."], "items": [["1️⃣", ["Blank 1", "ບ່ອນຫວ່າງ 1"]], ["2️⃣", ["Blank 2", "ບ່ອນຫວ່າງ 2"]], ["3️⃣", ["Blank 3", "ບ່ອນຫວ່າງ 3"]]], "opts": [["INPUT temperature", "INPUT temperature"], ["temperature >= 30?", "temperature >= 30?"], ["OUTPUT \"Hot day\"", "OUTPUT \"Hot day\""], ["END IF", "END IF"]], "mono": 1, "oord": [2, 3, 1, 0]}, {"id": "B6", "lv": "chal", "m": 2, "type": "order", "mono": 1, "text": ["A new rule: below 20 is a \"Cool day\". Put the lines of the new pseudocode in order.", "ກົດໃໝ່: ຕ່ຳກວ່າ 20 ແມ່ນ \"Cool day\". ຮຽງແຖວຂອງ pseudocode ໃໝ່ໃຫ້ຖືກລຳດັບ."], "items": [["", ["INPUT temperature", "INPUT temperature"]], ["", ["IF temperature >= 30 THEN", "IF temperature >= 30 THEN"]], ["", ["    OUTPUT \"Hot day\"", "    OUTPUT \"Hot day\""]], ["", ["ELSE IF temperature < 20 THEN", "ELSE IF temperature < 20 THEN"]], ["", ["    OUTPUT \"Cool day\"", "    OUTPUT \"Cool day\""]], ["", ["ELSE", "ELSE"]], ["", ["    OUTPUT \"Nice day\"", "    OUTPUT \"Nice day\""]], ["", ["END IF", "END IF"]]], "dord": [1, 6, 2, 7, 3, 4, 5, 0], "key": null}]}, {"id": "C", "title": ["Reading Python", "ການອ່ານ Python"], "intro": ["Data types, output, selection, errors and checking AI code.", "ປະເພດຂໍ້ມູນ, output, selection, error ແລະ ການກວດ code ຂອງ AI."], "qs": [{"id": "C1", "lv": "core", "m": 4, "type": "match", "text": ["What data type is each value?", "ແຕ່ລະຄ່າແມ່ນປະເພດຂໍ້ມູນໃດ?"], "items": [["🏷️", ["15", "15"]], ["🏷️", ["2.5", "2.5"]], ["🏷️", ["\"Vientiane\"", "\"Vientiane\""]], ["🏷️", ["\"15\"", "\"15\""]]], "opts": [["int", "int"], ["float", "float"], ["str", "str"]], "mono": 1, "oord": [1, 2, 0]}, {"id": "C2a", "lv": "core", "m": 1, "type": "mcq", "text": ["What does this print?", "ອັນນີ້ print ຫຍັງ?"], "code": "print(\"3 + 4\")", "opts": [["3 + 4", "3 + 4"], ["7", "7"], ["\"3 + 4\"", "\"3 + 4\""], ["An error", "Error"]], "mono": 1, "ord": [2, 1, 3, 0]}, {"id": "C2b", "lv": "core", "m": 1, "type": "mcq", "text": ["What does this print?", "ອັນນີ້ print ຫຍັງ?"], "code": "name = \"Mali\"\nprint(f\"Hi {name}!\")", "opts": [["Hi Mali!", "Hi Mali!"], ["Hi {name}!", "Hi {name}!"], ["Hi name!", "Hi name!"], ["An error", "Error"]], "mono": 1, "ord": [1, 3, 0, 2]}, {"id": "C2c", "lv": "core", "m": 1, "type": "mcq", "text": ["The user types 10 and then 5. What does this print?", "ຜູ້ໃຊ້ພິມ 10 ແລ້ວ 5. ອັນນີ້ print ຫຍັງ?"], "code": "a = input(\"First number: \")\nb = input(\"Second number: \")\nprint(a + b)", "opts": [["105", "105"], ["15", "15"], ["a + b", "a + b"], ["10 + 5", "10 + 5"]], "mono": 1, "ord": [3, 0, 2, 1]}, {"id": "C2d", "lv": "core", "m": 1, "type": "mcq", "text": ["What does this print?", "ອັນນີ້ print ຫຍັງ?"], "code": "x = 5\nx = 8\nprint(x)", "opts": [["8", "8"], ["5", "5"], ["13", "13"], ["58", "58"]], "mono": 1, "ord": [2, 3, 0, 1]}, {"id": "C3a", "lv": "core", "m": 1, "type": "mcq", "fig": "therm28", "text": ["temp is 28. What does this print?", "temp ແມ່ນ 28. ອັນນີ້ print ຫຍັງ?"], "code": "if temp >= 35:\n    print(\"Very hot\")\nelif temp >= 25:\n    print(\"Warm day\")\nelse:\n    print(\"Cool day\")", "opts": [["Warm day", "Warm day"], ["Very hot", "Very hot"], ["Cool day", "Cool day"], ["Warm day and Cool day", "Warm day ແລະ Cool day"]], "ord": [1, 0, 3, 2]}, {"id": "C3b", "lv": "core", "m": 1, "type": "mcq", "fig": "therm40", "text": ["Same code, but temp is 40. What does it print?", "Code ດຽວກັນ, ແຕ່ temp ແມ່ນ 40. ມັນ print ຫຍັງ?"], "opts": [["Very hot", "Very hot"], ["Very hot and Warm day", "Very hot ແລະ Warm day"], ["Warm day", "Warm day"], ["Cool day", "Cool day"]], "ord": [3, 0, 2, 1]}, {"id": "C4", "lv": "ext", "m": 4, "type": "match", "itemcode": 1, "text": ["Each piece of code causes an error. Choose the error it causes.", "Code ແຕ່ລະອັນເຮັດໃຫ້ເກີດ error. ເລືອກ error ທີ່ມັນເຮັດໃຫ້ເກີດ."], "items": [["", ["if score > 50", "if score > 50"]], ["", ["name = \"Ko\"\nprint(f\"Hi {nmae}\")", "name = \"Ko\"\nprint(f\"Hi {nmae}\")"]], ["", ["if x > 3:\nprint(\"Big\")", "if x > 3:\nprint(\"Big\")"]], ["", ["age = int(\"seven\")", "age = int(\"seven\")"]]], "opts": [["SyntaxError", "SyntaxError"], ["IndentationError", "IndentationError"], ["NameError", "NameError"], ["TypeError", "TypeError"], ["ValueError", "ValueError"]], "mono": 1, "oord": [0, 4, 1, 3, 2]}, {"id": "C5a", "lv": "chal", "m": 1, "type": "mcq", "card": "ai", "text": ["An AI tool wrote this program for the rule above. A pupil types 12. What does it print?", "ເຄື່ອງມື AI ຂຽນໂປຣແກຣມນີ້ ສຳລັບກົດຂ້າງເທິງ. ນັກຮຽນພິມ 12. ມັນ print ຫຍັງ?"], "code": "age = int(input(\"How old are you? \"))\nif age > 12:\n    print(\"You can join the club.\")\nelse:\n    print(\"Sorry, you can't join yet.\")", "opts": [["Sorry, you can't join yet.", "Sorry, you can't join yet."], ["You can join the club.", "You can join the club."], ["12", "12"], ["An error", "Error"]], "ord": [1, 2, 0, 3]}, {"id": "C5b", "lv": "chal", "m": 1, "type": "mcq", "text": ["What kind of error is in the AI's program?", "ໂປຣແກຣມຂອງ AI ມີ error ແບບໃດ?"], "opts": [["A logic error: it runs but gives the wrong answer", "Logic error: ມັນແລ່ນໄດ້ ແຕ່ໃຫ້ຄຳຕອບຜິດ"], ["A SyntaxError", "SyntaxError"], ["A NameError", "NameError"], ["There is no error", "ບໍ່ມີ error"]], "ord": [3, 1, 2, 0]}, {"id": "C5c", "lv": "chal", "m": 1, "type": "mcq", "text": ["Which line fixes the AI's program?", "ແຖວໃດແກ້ໂປຣແກຣມຂອງ AI?"], "opts": [["if age >= 12:", "if age >= 12:"], ["if age < 12:", "if age < 12:"], ["if age = 12:", "if age = 12:"], ["if age > 11", "if age > 11"]], "mono": 1, "ord": [1, 0, 2, 3]}]}, {"id": "D", "title": ["Footprints, phishing and MFA", "ຮອຍຕີນດິຈິຕອນ, phishing ແລະ MFA"], "intro": ["Your digital footprint, staying safe from tricks, and protecting accounts.", "ຮອຍຕີນດິຈິຕອນຂອງເຈົ້າ, ການລະວັງການຫຼອກລວງ, ແລະ ການປົກປ້ອງບັນຊີ."], "qs": [{"id": "D1", "lv": "core", "m": 2, "type": "match", "text": ["Is each one an active or a passive digital footprint?", "ແຕ່ລະອັນແມ່ນຮອຍຕີນດິຈິຕອນແບບ active ຫຼື passive?"], "items": [["📸", ["You post a photo of your lunch", "ເຈົ້າໂພສຮູບອາຫານທ່ຽງ"]], ["📍", ["An app saves your location while you walk", "ແອັບບັນທຶກສະຖານທີ່ຂອງເຈົ້າ ຂະນະທີ່ເຈົ້າຍ່າງ"]]], "opts": [["Active", "Active"], ["Passive", "Passive"]], "oord": [1, 0]}, {"id": "D2", "lv": "core", "m": 1, "type": "mcq", "card": "post", "text": ["Somsack posts a joke about a classmate, then deletes it after one minute. Is it gone?", "ສົມສັກໂພສເລື່ອງຕະຫຼົກກ່ຽວກັບໝູ່ຮ່ວມຫ້ອງ, ແລ້ວລຶບມັນຫຼັງຈາກໜຶ່ງນາທີ. ມັນຫາຍໄປແລ້ວບໍ?"], "opts": [["No, someone may have a screenshot or a copy", "ບໍ່, ອາດມີຄົນຖ່າຍພາບໜ້າຈໍ ຫຼື ສຳເນົາໄວ້"], ["Yes, deleting removes it everywhere", "ແມ່ນ, ການລຶບເອົາອອກທຸກບ່ອນ"], ["Yes, because it was only one minute", "ແມ່ນ, ເພາະມັນແຕ່ໜຶ່ງນາທີ"], ["Only if he deletes the app too", "ສະເພາະຖ້າລາວລຶບແອັບນຳ"]], "ord": [1, 2, 3, 0]}, {"id": "D3", "lv": "core", "m": 3, "type": "match", "text": ["MFA uses different kinds of proof. Which kind is each one?", "MFA ໃຊ້ຫຼັກຖານຫຼາຍແບບ. ແຕ່ລະອັນແມ່ນແບບໃດ?"], "items": [["🔑", ["A password", "ລະຫັດຜ່ານ"]], ["📱", ["A code sent to your phone", "ລະຫັດທີ່ສົ່ງມາໂທລະສັບ"]], ["👆", ["Your fingerprint", "ລາຍນິ້ວມືຂອງເຈົ້າ"]]], "opts": [["Something you know", "ສິ່ງທີ່ເຈົ້າຮູ້"], ["Something you have", "ສິ່ງທີ່ເຈົ້າມີ"], ["Something you are", "ສິ່ງທີ່ເຈົ້າເປັນ"]], "oord": [2, 1, 0]}, {"id": "D4", "lv": "core", "m": 1, "type": "mcq", "text": ["Which one is multifactor authentication (MFA)?", "ອັນໃດແມ່ນ multifactor authentication (MFA)?"], "opts": [["A password and a code sent to your phone", "ລະຫັດຜ່ານ ແລະ ລະຫັດທີ່ສົ່ງມາໂທລະສັບ"], ["A password and a security question", "ລະຫັດຜ່ານ ແລະ ຄຳຖາມຄວາມປອດໄພ"], ["Two different passwords", "ລະຫັດຜ່ານສອງອັນທີ່ຕ່າງກັນ"], ["A very long password", "ລະຫັດຜ່ານທີ່ຍາວຫຼາຍ"]], "ord": [3, 0, 1, 2]}, {"id": "D5", "lv": "ext", "m": 2, "type": "multi", "pick": 2, "card": "email", "text": ["Read this message. Choose two red flags that show it is phishing.", "ອ່ານຂໍ້ຄວາມນີ້. ເລືອກສັນຍານອັນຕະລາຍສອງອັນ ທີ່ສະແດງວ່າມັນແມ່ນ phishing."], "opts": [["It says your account will be closed today", "ມັນບອກວ່າບັນຊີຈະຖືກປິດມື້ນີ້"], ["The link goes to a strange website", "ລິ້ງໄປຫາເວັບໄຊແປກໆ"], ["It asks you to type your password", "ມັນຂໍໃຫ້ພິມລະຫັດຜ່ານ"], ["It has the word \"Portal\" in it", "ມັນມີຄຳວ່າ \"Portal\""]], "ord": [2, 1, 3, 0]}, {"id": "D6", "lv": "ext", "m": 1, "type": "mcq", "card": "chat", "text": ["A friend sends you this message. What should you do?", "ໝູ່ສົ່ງຂໍ້ຄວາມນີ້ມາຫາເຈົ້າ. ເຈົ້າຄວນເຮັດແນວໃດ?"], "opts": [["Don't send it. The code is your second lock. Tell a grown-up.", "ຢ່າສົ່ງ. ລະຫັດແມ່ນລັອກທີສອງຂອງເຈົ້າ. ບອກຜູ້ໃຫຍ່."], ["Send it, because it's a friend", "ສົ່ງ, ເພາະແມ່ນໝູ່"], ["Send only the first 3 numbers", "ສົ່ງແຕ່ 3 ຕົວເລກທຳອິດ"], ["Post it so everyone can help", "ໂພສມັນ ເພື່ອໃຫ້ທຸກຄົນຊ່ວຍ"]], "ord": [0, 1, 2, 3]}, {"id": "D7a", "lv": "chal", "m": 1, "type": "mcq", "text": ["A hacker steals your password, but you have MFA turned on. What happens?", "ແຮັກເກີລັກລະຫັດຜ່ານຂອງເຈົ້າ, ແຕ່ເຈົ້າເປີດ MFA ໄວ້. ຈະເກີດຫຍັງຂຶ້ນ?"], "opts": [["They still can't log in, because they don't have the second proof, like your phone", "ເຂົາຍັງເຂົ້າລະບົບບໍ່ໄດ້ ເພາະບໍ່ມີຫຼັກຖານທີສອງ ເຊັ່ນ ໂທລະສັບຂອງເຈົ້າ"], ["They can log in, because the password is enough", "ເຂົາເຂົ້າລະບົບໄດ້ ເພາະລະຫັດຜ່ານພຽງພໍ"], ["MFA deletes your account", "MFA ລຶບບັນຊີຂອງເຈົ້າ"], ["MFA changes your password every day", "MFA ປ່ຽນລະຫັດຜ່ານທຸກມື້"]], "ord": [2, 1, 3, 0]}, {"id": "D7b", "lv": "chal", "m": 1, "type": "mcq", "text": ["Which is the safest set-up for an account?", "ການຕັ້ງຄ່າໃດປອດໄພທີ່ສຸດສຳລັບບັນຊີ?"], "opts": [["A passphrase of 3 random words, with MFA turned on", "Passphrase 3 ຄຳແບບສຸ່ມ ແລະ ເປີດ MFA"], ["Your name and birthday as the password", "ຊື່ ແລະ ວັນເກີດເປັນລະຫັດຜ່ານ"], ["The same password for every app", "ລະຫັດຜ່ານດຽວກັນສຳລັບທຸກແອັບ"], ["A short password you share with a best friend", "ລະຫັດຜ່ານສັ້ນທີ່ແບ່ງປັນກັບໝູ່ສະໜິດ"]], "ord": [3, 2, 0, 1]}]}, {"id": "E", "title": ["Practical: fix, build, modify", "ພາກປະຕິບັດ: ແກ້, ສ້າງ, ປັບປຸງ"], "intro": ["Write and run real Python here. Press Run to test your code. Your code is saved as you type.", "ຂຽນ ແລະ ແລ່ນ Python ແທ້ຢູ່ນີ້. ກົດ Run ເພື່ອທົດສອບ code. Code ຂອງເຈົ້າຖືກບັນທຶກໃນຂະນະທີ່ເຈົ້າພິມ."], "qs": [{"id": "E1", "lv": "core", "m": 4, "type": "code", "text": ["Fix the bugs. This Club finder program has 4 bugs. Fix them so it runs and gives the right reply for Monday, Wednesday and any other day.", "ແກ້ bug. ໂປຣແກຣມ Club finder ນີ້ມີ 4 bug. ແກ້ໃຫ້ມັນແລ່ນໄດ້ ແລະ ຕອບຖືກສຳລັບ Monday, Wednesday ແລະ ມື້ອື່ນໆ."], "start": "# Club finder (this program has 4 bugs)\nname = input(\"What is your name? \")\nday = input(\"Which day is it? \")\nif day == \"Monday\"\n    print(\"Chess club after school.\")\nelif day = \"Wednesday\":\n    print(\"Football on the field.\")\nelse:\nprint(\"No club today.\")\nprint(f\"See you there, {nmae}!\")"}, {"id": "E2", "lv": "core", "m": 6, "type": "code", "text": ["Build from pseudocode. Write a Python program that does exactly this:", "ສ້າງຈາກ pseudocode. ຂຽນໂປຣແກຣມ Python ທີ່ເຮັດແບບນີ້ທຸກຢ່າງ:"], "code": "INPUT name\nINPUT score (a whole number)\nIF score >= 50 THEN\n    OUTPUT \"Well done, \" name \", you passed!\"\nELSE\n    OUTPUT \"Keep practising, \" name\nEND IF", "lang": "pseudo", "start": "# My score checker (version 1)\n"}, {"id": "E3", "lv": "ext", "m": 2, "type": "code", "copyFrom": "E2", "text": ["Modify it (version 2). Press \"Copy my E2 code here\". Then add a new first branch: if score is 80 or more, output \"Excellent, \" name \"!\". The other replies stay the same.", "ປັບປຸງມັນ (version 2). ກົດ \"Copy my E2 code here\". ແລ້ວເພີ່ມ branch ໃໝ່ເປັນອັນທຳອິດ: ຖ້າ score ແມ່ນ 80 ຫຼື ຫຼາຍກວ່າ, output \"Excellent, \" name \"!\". ຄຳຕອບອື່ນຢູ່ຄືເກົ່າ."], "start": "# My score checker (version 2)\n"}, {"id": "E4", "lv": "chal", "m": 2, "type": "note", "text": ["Comments. In your version 2 (E3), add two comments with correct technical words: one with the word input, and one with the word selection.", "Comment. ໃນ version 2 (E3), ເພີ່ມ comment ສອງອັນທີ່ໃຊ້ຄຳສັບເຕັກນິກຖືກຕ້ອງ: ອັນໜຶ່ງມີຄຳວ່າ input, ແລະ ອີກອັນມີຄຳວ່າ selection."]}]}], "cards": {"brief": ["Design brief: \"A text program that helps new GIS pupils find their way around the school.\"", "Design brief: \"ໂປຣແກຣມຂໍ້ຄວາມທີ່ຊ່ວຍນັກຮຽນໃໝ່ GIS ຊອກຫາທາງໄປບ່ອນຕ່າງໆໃນໂຮງຮຽນ.\""], "ai": ["The rule: pupils aged 12 or older can join the club.", "ກົດ: ນັກຮຽນອາຍຸ 12 ປີ ຫຼື ຫຼາຍກວ່າ ເຂົ້າຮ່ວມຊົມລົມໄດ້."]}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const store={get(k,d){try{const v=localStorage.getItem('y7test_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y7test_'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('y7test2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y7test2_'+k,JSON.stringify(v))}catch(e){}}};
 const TEACHER=/(^|[?&#])teacher(\b|=|$)/i.test(location.search+location.hash);
 const dec=s=>decodeURIComponent(escape(atob(s.split('').reverse().join(''))));
-const KEY=JSON.parse(dec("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"));
-const TNOTES=TEACHER?dec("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"):'';
+const KEY=JSON.parse(dec("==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"));
+const TNOTES=TEACHER?dec("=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"):'';
 if(TEACHER)document.body.classList.add('teacher');
-
-/* ---------- questions ---------- */
-const LV={core:'Core',ext:'Extend',chal:'Challenge'};
-const FLOW_ITER=`<svg class="flow" width="330" height="410" viewBox="0 0 330 410" role="img" aria-label="Flowchart: Start, count = 1, OUTPUT Hip hip hooray, count = count + 1, decision count <= 3, Yes goes back to the OUTPUT, No goes to End">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56606b"/></marker></defs>
-<g font-family="Atkinson Hyperlegible,Verdana" font-size="14" font-weight="700" text-anchor="middle" fill="#272d34" stroke="#56606b" stroke-width="2">
-<rect x="110" y="10" width="110" height="38" rx="19" fill="#eef4f8"/><rect x="95" y="80" width="140" height="40" rx="4" fill="#eef4f8"/>
-<polygon points="105,150 255,150 235,196 85,196" fill="#eef4f8"/><rect x="95" y="226" width="140" height="40" rx="4" fill="#eef4f8"/>
-<polygon points="165,292 245,330 165,368 85,330" fill="#eef4f8"/><rect x="250" y="372" width="70" height="34" rx="17" fill="#eef4f8"/></g>
-<g font-family="Atkinson Hyperlegible,Verdana" font-size="14" font-weight="700" text-anchor="middle" fill="#272d34">
-<text x="165" y="34">Start</text><text x="165" y="105">count = 1</text><text x="170" y="178">OUTPUT "Hip hip hooray!"</text><text x="165" y="251">count = count + 1</text>
-<text x="165" y="335">count &lt;= 3?</text><text x="285" y="394">End</text><text x="262" y="322" font-size="13">No</text><text x="58" y="318" font-size="13">Yes</text></g>
-<g stroke="#56606b" stroke-width="2" fill="none"><path d="M165 48V78" marker-end="url(#ah)"/><path d="M165 120V148" marker-end="url(#ah)"/><path d="M165 196V224" marker-end="url(#ah)"/><path d="M165 266V290" marker-end="url(#ah)"/>
-<path d="M245 330H285V370" marker-end="url(#ah)"/><path d="M85 330H40V173H88" marker-end="url(#ah)"/></g></svg>`;
-const FLOW_BLANK=`<svg class="flow" width="400" height="390" viewBox="0 0 400 390" role="img" aria-label="Flowchart with blanks: Start, blank 1 in a parallelogram, blank 2 in a diamond, Yes leads to blank 3 in a parallelogram, No leads to OUTPUT Nice day, both lead to End">
-<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56606b"/></marker></defs>
-<g stroke="#56606b" stroke-width="2"><rect x="95" y="10" width="110" height="38" rx="19" fill="#eef4f8"/><polygon points="90,80 230,80 210,124 70,124" fill="#fff6dd"/>
-<polygon points="150,154 236,198 150,242 64,198" fill="#fff6dd"/><polygon points="250,290 390,290 370,334 230,334" fill="#fff6dd"/><polygon points="40,290 180,290 160,334 20,334" fill="#eef4f8"/>
-<rect x="140" y="350" width="80" height="34" rx="17" fill="#eef4f8"/></g>
-<g font-family="Atkinson Hyperlegible,Verdana" font-size="15" font-weight="700" text-anchor="middle" fill="#272d34"><text x="150" y="34">Start</text><text x="150" y="107">[ 1 ]</text><text x="150" y="203">[ 2 ]</text>
-<text x="310" y="317">[ 3 ]</text><text x="100" y="317" font-size="13">OUTPUT "Nice day"</text><text x="180" y="372">End</text><text x="262" y="190" font-size="13">Yes</text><text x="80" y="262" font-size="13">No</text></g>
-<g stroke="#56606b" stroke-width="2" fill="none"><path d="M150 48V78" marker-end="url(#ah2)"/><path d="M150 124V152" marker-end="url(#ah2)"/><path d="M236 198H310V288" marker-end="url(#ah2)"/>
-<path d="M64 198H100V288" marker-end="url(#ah2)"/><path d="M310 334V367H222" marker-end="url(#ah2)"/><path d="M100 334V367H138" marker-end="url(#ah2)"/></g></svg>`;
-const SHAPES=['<svg width="120" height="46" viewBox="0 0 120 46" aria-label="Shape 1: oval"><rect x="3" y="3" width="114" height="40" rx="20" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>',
- '<svg width="130" height="46" viewBox="0 0 130 46" aria-label="Shape 2: parallelogram"><polygon points="20,3 127,3 110,43 3,43" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>',
- '<svg width="120" height="46" viewBox="0 0 120 46" aria-label="Shape 3: rectangle"><rect x="3" y="3" width="114" height="40" rx="3" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>',
- '<svg width="110" height="70" viewBox="0 0 110 70" aria-label="Shape 4: diamond"><polygon points="55,3 107,35 55,67 3,35" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>'];
-
-const SECTIONS=[
-{id:'A',title:'Thinking and planning',intro:'Computational thinking and the design project.',qs:[
- {id:'A1',lv:'core',m:4,type:'match',text:'Match each example to the thinking skill it shows.',
-  items:['Splitting a sports day into races, food and prizes','Noticing that every quiz question does the same thing: ask, check, reply','A bus map that shows only the stops','Wash the rice, soak it, steam it, serve it'],
-  opts:['Decomposition','Pattern recognition','Abstraction','Algorithm']},
- {id:'A2',lv:'core',m:1,type:'mcq',text:'<b>Design brief:</b> "A text program that helps new GIS pupils find their way around the school."<br>What is the <b>purpose</b> of this program?',
-  opts:['To help new pupils find places in the school','To teach pupils how to type fast','To store pupils’ passwords','To play music at break time']},
- {id:'A3',lv:'core',m:1,type:'mcq',text:'What is the <b>best</b> way to find the requirements for this program?',
-  opts:['Ask some new pupils what they need, with a short survey','Guess what new pupils want','Copy a friend’s program','Ask the computer']},
- {id:'A4',lv:'ext',m:2,type:'order',text:'Put the steps of the design project in the right order. Use the arrows to move a step up or down.',
-  items:['Read the brief','Survey the users','Write the requirements','Plan with pseudocode and a flowchart','Build it in Python','Test every branch']},
- {id:'A5',lv:'chal',m:2,type:'text',text:'Give one <b>competing consideration</b> (trade-off) for this program. Say which choice you would make and why.',ph:'e.g. More ... but ... I would choose ... because ...'}
-]},
-{id:'B',title:'Flowcharts and pseudocode',intro:'Shapes, tracing, iteration and designing an algorithm.',qs:[
- {id:'B1',lv:'core',m:4,type:'match',text:'What does each flowchart shape mean?',items:SHAPES.map((s,i)=>s),
-  opts:['Start or end','Input or output','Process (do something)','Decision (yes or no)']},
- {id:'B2',lv:'core',m:3,type:'match',text:'Trace this pseudocode. What is the output for each mark?',
-  code:'INPUT mark\nIF mark >= 80 THEN\n    OUTPUT "Excellent"\nELSE IF mark >= 50 THEN\n    OUTPUT "Pass"\nELSE\n    OUTPUT "Try again"\nEND IF',lang:'pseudo',
-  items:['mark = 85','mark = 50','mark = 49'],opts:['Excellent','Pass','Try again']},
- {id:'B3a',lv:'core',m:1,type:'mcq',text:'Look at this flowchart. The arrow that goes back up creates which control structure?',fig:FLOW_ITER,
-  opts:['Iteration (repeat)','Selection (choose)','Sequence (in order)','Input']},
- {id:'B3b',lv:'core',m:1,type:'mcq',text:'In the same flowchart, how many times is "Hip hip hooray!" output?',opts:['3','1','2','4']},
- {id:'B4',lv:'core',m:3,type:'text',pseudo:1,text:'Write <b>pseudocode</b> for this algorithm:<br>Ask for the temperature. If it is 30 or more, output "Hot day". Otherwise, output "Nice day".',ph:'e.g. INPUT ...'},
- {id:'B5',lv:'ext',m:3,type:'match',text:'Complete the flowchart for the same algorithm. Choose what goes in each blank.',fig:FLOW_BLANK,
-  items:['Blank 1','Blank 2','Blank 3'],opts:['INPUT temperature','temperature >= 30?','OUTPUT "Hot day"','END IF']},
- {id:'B6',lv:'chal',m:2,type:'text',pseudo:1,text:'Change your pseudocode: if the temperature is below 20, output "Cool day". Use ELSE IF. Write the full new pseudocode.',ph:'e.g. INPUT ...'}
-]},
-{id:'C',title:'Reading Python',intro:'Data types, output, selection, errors and checking AI code.',qs:[
- {id:'C1',lv:'core',m:4,type:'match',text:'What data type is each value?',items:['15','2.5','"Vientiane"','"15"'],opts:['int','float','str'],mono:1},
- {id:'C2a',lv:'core',m:1,type:'mcq',text:'What does this print?',code:'print("3 + 4")',opts:['3 + 4','7','"3 + 4"','An error'],mono:1},
- {id:'C2b',lv:'core',m:1,type:'mcq',text:'What does this print?',code:'name = "Mali"\nprint(f"Hi {name}!")',opts:['Hi Mali!','Hi {name}!','Hi name!','An error'],mono:1},
- {id:'C2c',lv:'core',m:1,type:'mcq',text:'The user types 10 and then 5. What does this print?',code:'a = input("First number: ")\nb = input("Second number: ")\nprint(a + b)',opts:['105','15','a + b','10 + 5'],mono:1},
- {id:'C2d',lv:'core',m:1,type:'mcq',text:'What does this print?',code:'x = 5\nx = 8\nprint(x)',opts:['8','5','13','58'],mono:1},
- {id:'C3a',lv:'core',m:1,type:'mcq',text:'temp is 28. What does this print?',code:'if temp >= 35:\n    print("Very hot")\nelif temp >= 25:\n    print("Warm day")\nelse:\n    print("Cool day")',opts:['Warm day','Very hot','Cool day','Warm day and Cool day'],mono:0},
- {id:'C3b',lv:'core',m:1,type:'mcq',text:'Same code, but temp is 40. What does it print?',opts:['Very hot','Very hot and Warm day','Warm day','Cool day']},
- {id:'C4',lv:'ext',m:4,type:'match',text:'Each line causes an error. Choose the error it causes.',
-  items:['if score > 50','name = "Ko"\nprint(f"Hi {nmae}")','if x > 3:\nprint("Big")','age = int("seven")'],opts:['SyntaxError','IndentationError','NameError','TypeError','ValueError'],mono:1,itemcode:1},
- {id:'C5a',lv:'chal',m:1,type:'mcq',text:'<b>Checking AI code.</b> The rule is: "Pupils aged 12 or older can join the club." An AI tool wrote this program.<br>A pupil types 12. What does it print?',
-  code:'age = int(input("How old are you? "))\nif age > 12:\n    print("You can join the club.")\nelse:\n    print("Sorry, you can\'t join yet.")',opts:['Sorry, you can\'t join yet.','You can join the club.','12','An error']},
- {id:'C5b',lv:'chal',m:1,type:'mcq',text:'What kind of error is in the AI’s program?',opts:['A logic error: it runs but gives the wrong answer','A SyntaxError','A NameError','There is no error']},
- {id:'C5c',lv:'chal',m:1,type:'mcq',text:'Which line fixes the AI’s program?',opts:['if age >= 12:','if age < 12:','if age = 12:','if age > 11'],mono:1}
-]},
-{id:'D',title:'Footprints, phishing and MFA',intro:'Your digital footprint, staying safe from tricks, and protecting accounts.',qs:[
- {id:'D1',lv:'core',m:2,type:'match',text:'Is each one an active or a passive digital footprint?',items:['You post a photo of your lunch','An app saves your location while you walk'],opts:['Active','Passive']},
- {id:'D2',lv:'core',m:1,type:'mcq',text:'Somsack posts a joke about a classmate, then deletes it after one minute. Is it gone?',
-  opts:['No, someone may have a screenshot or a copy','Yes, deleting removes it everywhere','Yes, because it was only one minute','Only if he deletes the app too']},
- {id:'D3',lv:'core',m:3,type:'match',text:'MFA uses different kinds of proof. Which kind is each one?',items:['A password','A code sent to your phone','Your fingerprint'],opts:['Something you know','Something you have','Something you are']},
- {id:'D4',lv:'core',m:1,type:'mcq',text:'Which one is multifactor authentication (MFA)?',opts:['A password and a code sent to your phone','A password and a security question','Two different passwords','A very long password']},
- {id:'D5',lv:'ext',m:2,type:'multi',pick:2,text:'Read this message. Choose <b>two</b> red flags that show it is phishing.',
-  card:'<b>From:</b> GIS Student Portal &lt;portal@free-prize-mail.com&gt;<br><b>URGENT!</b> Your account will be closed TODAY. Click here and type your password to keep it: gis-login-now.net',
-  opts:['It says your account will be closed today','The link goes to a strange website','It asks you to type your password','It has the word "Portal" in it']},
- {id:'D6',lv:'ext',m:1,type:'mcq',text:'A friend messages you: "Send me the 6-digit code you just got. It’s for a game prize!" What should you do?',
-  opts:['Don’t send it. The code is your second lock. Tell a grown-up.','Send it, because it’s a friend','Send only the first 3 numbers','Post it so everyone can help']},
- {id:'D7',lv:'chal',m:2,type:'text',text:'Explain why MFA still protects your account even if a hacker steals your password.',ph:'e.g. The hacker would still need ...'}
-]},
-{id:'E',title:'Practical: fix, build, modify',intro:'Write and run real Python here. Press Run to test your code. Your code is saved as you type.',qs:[
- {id:'E1',lv:'core',m:4,type:'code',text:'<b>Fix the bugs.</b> This Club finder program has 4 bugs. Fix them so it runs and gives the right reply for Monday, Wednesday and any other day.',
-  start:'# Club finder (this program has 4 bugs)\nname = input("What is your name? ")\nday = input("Which day is it? ")\nif day == "Monday"\n    print("Chess club after school.")\nelif day = "Wednesday":\n    print("Football on the field.")\nelse:\nprint("No club today.")\nprint(f"See you there, {nmae}!")'},
- {id:'E2',lv:'core',m:6,type:'code',text:'<b>Build from pseudocode.</b> Write a Python program that does exactly this:',
-  code:'INPUT name\nINPUT score (a whole number)\nIF score >= 50 THEN\n    OUTPUT "Well done, " name ", you passed!"\nELSE\n    OUTPUT "Keep practising, " name\nEND IF',lang:'pseudo',start:'# My score checker (version 1)\n'},
- {id:'E3',lv:'ext',m:2,type:'code',copyFrom:'E2',text:'<b>Modify it (version 2).</b> Press "Copy my E2 code here", then add a new first branch: if score is 80 or more, output "Excellent, " name "!". The other replies stay the same.',start:'# My score checker (version 2)\n'},
- {id:'E4',lv:'chal',m:2,type:'note',text:'<b>Comments.</b> In your version 2 (E3), add at least two comments that use correct technical words. One comment must use the word <b>input</b> and one must use the word <b>selection</b>.'}
-]}
-];
-const ALLQ=SECTIONS.flatMap(s=>s.qs.map(q=>Object.assign(q,{sec:s.id})));
-
-/* ---------- state ---------- */
-const S=store.get('state',{name:'',cls:'',started:null,ans:{},submitted:null});
-const save=()=>store.set('state',S);
-function shuffleSeed(arr,seed){let a=arr.slice(),h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const SECTIONS=DATA.sections,ALLQ=SECTIONS.flatMap(s=>s.qs.map(q=>Object.assign(q,{sec:s.id})));
+const L=p=>`${esc(p[0])}${p[1]&&p[1]!==p[0]?`<span class="lo" lang="lo">${esc(p[1])}</span>`:''}`;
+const LV={core:['🌱','Core','ທຸກຄົນຕອບ'],ext:['🚀','Extend','ລອງເຮັດຕໍ່'],chal:['⭐','Challenge','ຄະແນນເພີ່ມ']};
+const GUIDE={mcq:['👆','Tap one answer.','ແຕະຄຳຕອບດຽວ.'],match:['👆','Tap one choice in each row.','ແຕະໜຶ່ງທາງເລືອກໃນແຕ່ລະແຖວ.'],multi:['👆','Tap two answers.','ແຕະສອງຄຳຕອບ.'],
+  order:['↕️','Use ▲ and ▼ to move each line.','ໃຊ້ ▲ ແລະ ▼ ເພື່ອຍ້າຍແຕ່ລະແຖວ.'],text:['⌨️','Type your answer in the box.','ພິມຄຳຕອບໃນຊ່ອງ.'],code:['💻','Type code, press Run, then answer in the black box.','ພິມ code, ກົດ Run, ແລ້ວຕອບໃນຊ່ອງສີດຳ.'],note:['💬','Write the comments in your E3 code.','ຂຽນ comment ໃນ code E3 ຂອງເຈົ້າ.']};
+const guide=t=>{const g=GUIDE[t];return `<div class="guide"><span aria-hidden="true">${g[0]}</span>${esc(g[1])}<span class="lo" lang="lo">${esc(g[2])}</span></div>`};
 
 /* ---------- settings ---------- */
-function applySize(){const sz=store.get('size',0);document.documentElement.className=sz?'s'+sz:'';$$('[data-size]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===sz))}
-$$('[data-size]').forEach(b=>b.onclick=()=>{store.set('size',+b.dataset.size);applySize()});applySize();
+function applySet(){const sz=store.get('size',0),lg=store.get('lang','en');document.documentElement.className=sz?'s'+sz:'';document.body.classList.toggle('lao',lg==='lo');
+  $$('[data-size]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===sz));$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lg))}
+$$('[data-size]').forEach(b=>b.onclick=()=>{store.set('size',+b.dataset.size);applySet()});
+$$('[data-lang]').forEach(b=>b.onclick=()=>{store.set('lang',b.dataset.lang);applySet()});applySet();
 
-/* ---------- code colouring ---------- */
+/* ---------- audio ---------- */
+const audio=new Audio();let curA=null;
+function stopA(){audio.pause();if(curA)curA.setAttribute('aria-pressed','false');curA=null}
+audio.onended=stopA;audio.onerror=stopA;
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;if(curA===b){stopA();return}stopA();
+  audio.src=`audio/${b.dataset.l}/${b.dataset.a}.mp3`;audio.play().then(()=>{curA=b;b.setAttribute('aria-pressed','true')}).catch(()=>{})});
+const says=id=>`<span class="says"><button class="say" data-a="${id}" data-l="en" aria-pressed="false" aria-label="Listen in English">🔊 English</button><button class="say" data-a="${id}" data-l="lo" aria-pressed="false" aria-label="Listen in Lao">🔊 ລາວ</button></span>`;
+
+/* ---------- visuals ---------- */
 function hl(src,lang){
   if(lang==='pseudo')return esc(src).replace(/\b(INPUT|OUTPUT|IF|THEN|ELSE IF|ELSE|END IF)\b/g,'<span class="k">$1</span>');
   return src.split('\n').map(line=>{const re=/(#.*$)|(f?"(?:[^"\\]|\\.)*")|\b(if|elif|else)\b|\b(print|input|int|float)\b|\b(\d+(?:\.\d+)?)\b/g;let o='',i=0,m;
     while((m=re.exec(line))){o+=esc(line.slice(i,m.index));if(m[1])o+=`<span class="c">${esc(m[1])}</span>`;else if(m[2])o+=`<span class="s">${esc(m[2])}</span>`;else if(m[3])o+=`<span class="k">${m[3]}</span>`;else if(m[4])o+=`<span class="f">${m[4]}</span>`;else o+=`<span class="n">${m[5]}</span>`;i=re.lastIndex}
-    return o+esc(line.slice(i))}).join('\n');
+    return o+esc(line.slice(i))}).join('\n')}
+const SHAPE=['<svg width="120" height="46" viewBox="0 0 120 46" role="img" aria-label="Oval"><rect x="3" y="3" width="114" height="40" rx="20" fill="#eef4fb" stroke="#4b5563" stroke-width="2.5"/></svg>',
+ '<svg width="130" height="46" viewBox="0 0 130 46" role="img" aria-label="Parallelogram"><polygon points="20,3 127,3 110,43 3,43" fill="#eef4fb" stroke="#4b5563" stroke-width="2.5"/></svg>',
+ '<svg width="120" height="46" viewBox="0 0 120 46" role="img" aria-label="Rectangle"><rect x="3" y="3" width="114" height="40" rx="3" fill="#eef4fb" stroke="#4b5563" stroke-width="2.5"/></svg>',
+ '<svg width="110" height="70" viewBox="0 0 110 70" role="img" aria-label="Diamond"><polygon points="55,3 107,35 55,67 3,35" fill="#eef4fb" stroke="#4b5563" stroke-width="2.5"/></svg>'];
+const AR='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>';
+const FIG={
+ iter:`<svg class="flow" width="330" height="410" viewBox="0 0 330 410" role="img" aria-label="Flowchart: Start, count = 1, OUTPUT Hip hip hooray, count = count + 1, decision count <= 3, Yes goes back up to the OUTPUT, No goes to End">${AR}
+<g stroke="#4b5563" stroke-width="2"><rect x="110" y="10" width="110" height="38" rx="19" fill="#eef4fb"/><rect x="95" y="80" width="140" height="40" rx="4" fill="#eef4fb"/><polygon points="90,150 285,150 262,196 67,196" fill="#eef4fb"/><rect x="95" y="226" width="140" height="40" rx="4" fill="#eef4fb"/><polygon points="165,292 245,330 165,368 85,330" fill="#eef4fb"/><rect x="250" y="372" width="70" height="34" rx="17" fill="#eef4fb"/></g>
+<g font-family="Atkinson Hyperlegible,Verdana" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933"><text x="165" y="34">Start</text><text x="165" y="105">count = 1</text><text x="176" y="178">OUTPUT "Hip hip hooray!"</text><text x="165" y="251">count = count + 1</text><text x="165" y="335">count &lt;= 3?</text><text x="285" y="394">End</text><text x="262" y="322" font-size="13">No</text><text x="50" y="318" font-size="13">Yes</text></g>
+<g stroke="#4b5563" stroke-width="2" fill="none"><path d="M165 48V78" marker-end="url(#ah)"/><path d="M165 120V148" marker-end="url(#ah)"/><path d="M165 196V224" marker-end="url(#ah)"/><path d="M165 266V290" marker-end="url(#ah)"/><path d="M245 330H285V370" marker-end="url(#ah)"/><path d="M85 330H30V173H76" stroke="#4e73a3" stroke-width="3" marker-end="url(#ah)"/></g></svg>`,
+ blank:`<svg class="flow" width="400" height="390" viewBox="0 0 400 390" role="img" aria-label="Flowchart with blanks: Start, blank 1 in a parallelogram, blank 2 in a diamond, Yes leads to blank 3, No leads to OUTPUT Nice day, both lead to End">${AR}
+<g stroke="#4b5563" stroke-width="2"><rect x="95" y="10" width="110" height="38" rx="19" fill="#eef4fb"/><polygon points="90,80 230,80 210,124 70,124" fill="#fff3d1"/><polygon points="150,154 236,198 150,242 64,198" fill="#fff3d1"/><polygon points="250,290 390,290 370,334 230,334" fill="#fff3d1"/><polygon points="40,290 180,290 160,334 20,334" fill="#eef4fb"/><rect x="140" y="350" width="80" height="34" rx="17" fill="#eef4fb"/></g>
+<g font-family="Atkinson Hyperlegible,Verdana" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933"><text x="150" y="34">Start</text><text x="150" y="107">[ 1 ]</text><text x="150" y="203">[ 2 ]</text><text x="310" y="317">[ 3 ]</text><text x="100" y="317" font-size="13">OUTPUT "Nice day"</text><text x="180" y="372">End</text><text x="262" y="190" font-size="13">Yes</text><text x="80" y="262" font-size="13">No</text></g>
+<g stroke="#4b5563" stroke-width="2" fill="none"><path d="M150 48V78" marker-end="url(#ah)"/><path d="M150 124V152" marker-end="url(#ah)"/><path d="M236 198H310V288" marker-end="url(#ah)"/><path d="M64 198H100V288" marker-end="url(#ah)"/><path d="M310 334V367H222" marker-end="url(#ah)"/><path d="M100 334V367H138" marker-end="url(#ah)"/></g></svg>`,
+ therm28:therm(28),therm40:therm(40)};
+function therm(t){const h=Math.round((t/45)*110);return `<svg width="70" height="150" viewBox="0 0 70 150" role="img" aria-label="Thermometer showing ${t} degrees"><rect x="25" y="8" width="20" height="118" rx="10" fill="#fff" stroke="#4b5563" stroke-width="2"/><circle cx="35" cy="128" r="16" fill="#d0614f" stroke="#4b5563" stroke-width="2"/><rect x="30" y="${124-h}" width="10" height="${h}" fill="#d0614f"/><text x="62" y="${130-h}" font-family="Verdana" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">${t}°</text></svg>`}
+function cardHTML(k){
+  const C=DATA.cards;
+  if(k==='brief')return `<div class="card"><span class="ic" aria-hidden="true">🏫🧭</span><div><b>${L(C.brief)}</b></div></div>`;
+  if(k==='ai')return `<div class="card"><span class="ic" aria-hidden="true">🤖</span><div><b>Checking AI code</b><span class="lo" lang="lo">ກວດ code ຂອງ AI</span><div>${L(C.ai)}</div></div></div>`;
+  if(k==='post')return `<div class="post"><b>Somsack</b> <span class="muted">· 1 min</span><p style="margin:4px 0">😂 [a joke about a classmate]</p><span class="del">🗑️ Deleted</span></div>`;
+  if(k==='email')return `<div class="card email"><div class="muted"><b>From:</b> GIS Student Portal &lt;portal@free-prize-mail.com&gt;</div><div><b>URGENT!</b> Your account will be closed TODAY.</div><div>Click here and type your password to keep it: <u>gis-login-now.net</u></div></div>`;
+  if(k==='chat')return `<div class="chatb">💬 Send me the 6-digit code you just got. It's for a game prize! 🎁</div>`;
+  return '';
 }
+
+/* ---------- state ---------- */
+const S=store.get('state',{name:'',cls:'',started:null,ans:{},submitted:null});
+const save=()=>store.set('state',S);
 
 /* ---------- Python ---------- */
 const HARNESS=`
@@ -275,130 +245,97 @@ async function pyRun(src,feed){const py=await loadPy();return JSON.parse(py.glob
 const outText=r=>r.ev.filter(e=>e[1]==='out').map(e=>e[0]).join('');
 
 /* ---------- marking ---------- */
-async function markAll(){
-  const res={};let auto=0,autoMax=0;
-  for(const q of ALLQ){
-    const k=KEY[q.id],a=S.ans[q.id];let got=null;
-    if(q.type==='mcq'){got=(a===k)?q.m:0}
+async function markAll(){const res={};let auto=0,autoMax=0;
+  for(const q of ALLQ){const k=KEY[q.id],a=S.ans[q.id];let got=null;
+    if(q.type==='mcq')got=(a===k)?q.m:0;
     else if(q.type==='match'){got=0;(k||[]).forEach((v,i)=>{if(a&&a[i]===v)got++});got=Math.min(got,q.m)}
     else if(q.type==='multi'){got=0;(a||[]).forEach(v=>{if(k.includes(v))got++});got=Math.min(got,q.m)}
-    else if(q.type==='order'){const ord=a||defaultOrder(q);const right=ord.filter((v,i)=>v===i).length;got=right===q.items.length?2:right>=4?1:0}
-    else if(q.type==='code'||q.type==='note'){got=await markCode(q)}
-    if(got!==null&&q.type!=='text'){auto+=got;autoMax+=q.m}
-    res[q.id]=got;
-  }
-  return {res,auto,autoMax};
-}
-async function runTests(src,tests){
-  let pass=0,anyErr=null;
-  for(const t of tests){let r;try{r=await pyRun(src,t.in.slice())}catch(e){return {pass:0,err:'Python did not load'}}
-    if(r.status!=='done'){anyErr=r.err||'needs more input';continue}
-    const out=outText(r);if(t.has.every(h=>out.includes(h))&&!(t.not||[]).some(n=>out.includes(n)))pass++}
-  return {pass,err:anyErr};
-}
-async function markCode(q){
-  const src=S.ans[q.id]||'';
-  if(q.id==='E1'){
-    const t=await runTests(src,KEY.E1t);if(t.pass===KEY.E1t.length)return 4;
-    let m=0;if(/if\s+day\s*==\s*"Monday"\s*:/.test(src))m++;if(/elif\s+day\s*==\s*"Wednesday"\s*:/.test(src))m++;
-    if(/else\s*:\s*\n[ \t]+print\("No club today\.?"\)/.test(src))m++;if(/\{name\}/.test(src)&&!/nmae/.test(src))m++;return Math.min(m,3);
-  }
-  if(q.id==='E2'){
-    if(!src.replace(/#.*$/gm,'').trim())return 0;
-    let m=0;const t=await runTests(src,KEY.E2t);
-    let compiled=true;try{const r=await pyRun(src,['A','1']);if(r.status==='error'&&/SyntaxError|IndentationError/.test(r.err||''))compiled=false}catch(e){}
-    if(compiled)m++;if(/int\s*\(\s*input\s*\(/.test(src))m++;m+=t.pass;if(t.pass===3&&/\{\s*name\s*\}|\+\s*name|,\s*name/.test(src))m++;return Math.min(m,6);
-  }
+    else if(q.type==='order'){const ord=a||q.dord;const right=ord.filter((v,i)=>v===i).length;got=right===q.items.length?2:right>=q.items.length-2?1:0}
+    else if(q.type==='code'||q.type==='note')got=await markCode(q);
+    if(q.type!=='text'){auto+=got;autoMax+=q.m}res[q.id]=got}
+  return {res,auto,autoMax}}
+async function runTests(src,tests){let pass=0;for(const t of tests){let r;try{r=await pyRun(src,t.in.slice())}catch(e){return {pass:0}}
+  if(r.status!=='done')continue;const out=outText(r);if(t.has.every(h=>out.includes(h))&&!(t.not||[]).some(n=>out.includes(n)))pass++}return {pass}}
+async function markCode(q){const src=S.ans[q.id]||'';
+  if(q.id==='E1'){const t=await runTests(src,KEY.E1t);if(t.pass===KEY.E1t.length)return 4;let m=0;
+    if(/if\s+day\s*==\s*"Monday"\s*:/.test(src))m++;if(/elif\s+day\s*==\s*"Wednesday"\s*:/.test(src))m++;if(/else\s*:\s*\n[ \t]+print\("No club today\.?"\)/.test(src))m++;if(/\{name\}/.test(src)&&!/nmae/.test(src))m++;return Math.min(m,3)}
+  if(q.id==='E2'){if(!src.replace(/#.*$/gm,'').trim())return 0;let m=0;const t=await runTests(src,KEY.E2t);let ok=true;
+    try{const r=await pyRun(src,['A','1']);if(r.status==='error'&&/SyntaxError|IndentationError/.test(r.err||''))ok=false}catch(e){}
+    if(ok)m++;if(/int\s*\(\s*input\s*\(/.test(src))m++;m+=t.pass;if(t.pass===3&&/\{\s*name\s*\}|\+\s*name|,\s*name/.test(src))m++;return Math.min(m,6)}
   if(q.id==='E3'){if(!src.replace(/#.*$/gm,'').trim())return 0;const t=await runTests(src,KEY.E3t);return t.pass===KEY.E3t.length?2:t.pass>=2?1:0}
-  if(q.id==='E4'){const src3=S.ans.E3||'';const cm=src3.match(/#.*$/gm)||[];let m=0;if(cm.some(c=>/input/i.test(c)))m++;if(cm.some(c=>/selection/i.test(c)))m++;return m}
-  return 0;
-}
-function defaultOrder(q){return shuffleSeed(q.items.map((_,i)=>i),q.id+'x')}
+  if(q.id==='E4'){const cm=(S.ans.E3||'').match(/#.*$/gm)||[];let m=0;if(cm.some(c=>/input/i.test(c)))m++;if(cm.some(c=>/selection/i.test(c)))m++;return m}
+  return 0}
 
 /* ---------- views ---------- */
 const view=$('#view');let curSec=null;
-function nav(){
-  const items=[['start','Start']].concat(SECTIONS.map(s=>[s.id,s.id])).concat([['submit','Submit']]);
+function nav(){const items=[['start','Start']].concat(SECTIONS.map(s=>[s.id,s.id])).concat([['submit','Submit']]);
   $('#nav').innerHTML=S.started||TEACHER?items.map(([k,l])=>`<button data-go="${k}" ${curSec===k?'aria-current="step"':''} aria-label="${k==='start'?'Start':k==='submit'?'Review and submit':'Section '+k}">${l}${SECTIONS.find(s=>s.id===k)&&secDone(k)?' <span class="d">✓</span>':''}</button>`).join(''):'';
-  $$('#nav [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-}
-function marks(){$$('#nav [data-go]').forEach(b=>{const k=b.dataset.go;if(!SECTIONS.find(s=>s.id===k))return;const has=b.querySelector('.d');const done=secDone(k);
-  if(done&&!has)b.insertAdjacentHTML('beforeend',' <span class="d">✓</span>');if(!done&&has)has.remove()})}
+  $$('#nav [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function marks(){$$('#nav [data-go]').forEach(b=>{const k=b.dataset.go;if(!SECTIONS.find(s=>s.id===k))return;const has=b.querySelector('.d');const d=secDone(k);if(d&&!has)b.insertAdjacentHTML('beforeend',' <span class="d">✓</span>');if(!d&&has)has.remove()})}
 function secDone(id){return SECTIONS.find(s=>s.id===id).qs.filter(q=>q.lv==='core').every(answered)}
 function answered(q){const a=S.ans[q.id];if(q.type==='note')return true;if(q.type==='code')return !!(a&&a.replace(/#.*$/gm,'').trim());if(q.type==='match')return Array.isArray(a)&&q.items.every((_,i)=>a[i]!=null);if(q.type==='multi')return Array.isArray(a)&&a.length>0;if(q.type==='order')return !!a;return a!=null&&String(a).trim()!==''}
-function go(k){curSec=k;store.set('cur',k);if(k==='start')renderStart();else if(k==='submit')renderSubmit();else renderSection(k);nav();window.scrollTo(0,0)}
-
+function go(k){stopA();curSec=k;store.set('cur',k);if(k==='start')renderStart();else if(k==='submit')renderSubmit();else renderSection(k);nav();window.scrollTo(0,0)}
+function howTo(){return `<div class="qh"><h3>How this test works<span class="lo" lang="lo">ວິທີເຮັດບົດທົດສອບນີ້</span></h3>${says('how')}</div>
+  <ul class="how"><li>There are 5 sections, A to E. Section E is the Python practical.<span class="lo" lang="lo">ມີ 5 ພາກ, A ຫາ E. ພາກ E ແມ່ນພາກປະຕິບັດ Python.</span></li>
+  <li>Each question has a level: <span class="lv core">🌱 Core</span> everyone answers. <span class="lv ext">🚀 Extend</span> try next. <span class="lv chal">⭐ Challenge</span> extra marks.<span class="lo" lang="lo">ແຕ່ລະຄຳຖາມມີລະດັບ: Core ທຸກຄົນຕອບ. Extend ລອງເຮັດຕໍ່. Challenge ຄະແນນເພີ່ມ.</span></li>
+  <li>Do all the Core questions first. You can move between sections at any time.<span class="lo" lang="lo">ເຮັດຄຳຖາມ Core ທັງໝົດກ່ອນ. ເຈົ້າຍ້າຍລະຫວ່າງພາກໄດ້ທຸກເວລາ.</span></li>
+  <li>Press 🔊 to listen to a question in English or Lao. Use the language button at the top to see Lao.<span class="lo" lang="lo">ກົດ 🔊 ເພື່ອຟັງຄຳຖາມເປັນພາສາອັງກິດ ຫຼື ລາວ.</span></li>
+  <li>Your answers are saved on this computer. When you finish, go to <b>Submit</b>.<span class="lo" lang="lo">ຄຳຕອບຖືກບັນທຶກໃນຄອມພິວເຕີນີ້. ເມື່ອເຮັດແລ້ວ, ໄປທີ່ Submit.</span></li></ul>`}
 function renderStart(){
-  if(S.started&&!TEACHER){view.innerHTML=`<div class="panel"><h1>Year 7 Term 1 Test</h1><p>You started at ${new Date(S.started).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} as <b>${esc(S.name)}</b> (${esc(S.cls)}).</p>${howTo()}<div class="btnrow"><button class="btn primary" id="cont">Continue the test</button></div></div>`;$('#cont').onclick=()=>go(store.get('lastSec','A'));return}
-  view.innerHTML=`<div class="panel"><h1>Year 7 Term 1 Test</h1><p class="muted">Digital Technologies. 70 minutes.</p>${howTo()}</div>
-   ${TEACHER?`<div class="panel tpanel">${TNOTES}</div>`:''}
-   <div class="panel"><h2>Start the test</h2>
-    <div class="field"><label for="nm">Your full name</label><input id="nm" autocomplete="off" placeholder="e.g. Nok Saysana" maxlength="40" value="${esc(S.name)}"><span class="err" id="nme"></span></div>
-    <div class="field"><label for="cl">Class</label><input id="cl" autocomplete="off" placeholder="e.g. 7A" maxlength="6" value="${esc(S.cls)}"><span class="err" id="cle"></span></div>
-    <div class="field"><label for="cd">Test code (your teacher will tell you)</label><input id="cd" autocomplete="off" placeholder="e.g. ABCDEF" maxlength="20"><span class="err" id="cde"></span></div>
-    <label class="check"><input type="checkbox" id="hon"><span>I will work on my own and keep only this page open.</span></label><span class="err" id="hone"></span>
+  if(S.started&&!TEACHER){view.innerHTML=`<div class="glass panel"><h1>Year 7 Term 1 Test</h1><p>You started at ${new Date(S.started).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} as <b>${esc(S.name)}</b> (${esc(S.cls)}).</p>${howTo()}<div class="btnrow"><button class="btn primary" id="cont">Continue the test</button></div></div>`;$('#cont').onclick=()=>go(store.get('lastSec','A'));return}
+  view.innerHTML=`<div class="glass panel"><h1>Year 7 Term 1 Test<span class="lo" lang="lo">ບົດທົດສອບ Year 7 ພາກຮຽນທີ 1</span></h1><p class="muted">Digital Technologies. 70 minutes.</p>${howTo()}</div>
+   ${TEACHER?`<div class="glass panel">${TNOTES}</div>`:''}
+   <div class="glass panel"><h2>Start the test<span class="lo" lang="lo">ເລີ່ມບົດທົດສອບ</span></h2>
+    <div class="field"><label for="nm">Your full name<span class="lo" lang="lo">ຊື່ ແລະ ນາມສະກຸນ</span></label><input id="nm" autocomplete="off" placeholder="e.g. Nok Saysana" maxlength="40" value="${esc(S.name)}"><span class="err" id="nme"></span></div>
+    <div class="field"><label for="cl">Class<span class="lo" lang="lo">ຫ້ອງ</span></label><input id="cl" autocomplete="off" placeholder="e.g. 7A" maxlength="6" value="${esc(S.cls)}"><span class="err" id="cle"></span></div>
+    <div class="field"><label for="cd">Test code (your teacher will tell you)<span class="lo" lang="lo">ລະຫັດບົດທົດສອບ (ຄູຈະບອກ)</span></label><input id="cd" autocomplete="off" placeholder="e.g. ABCDEF" maxlength="20"><span class="err" id="cde"></span></div>
+    <label class="check"><input type="checkbox" id="hon"><span>I will work on my own and keep only this page open.<span class="lo" lang="lo">ຂ້ອຍຈະເຮັດດ້ວຍຕົນເອງ ແລະ ເປີດແຕ່ໜ້ານີ້.</span></span></label><span class="err" id="hone"></span>
     <div class="btnrow"><button class="btn primary" id="go">Start the test</button>${TEACHER?'<button class="btn" id="prev">Preview as teacher</button>':''}</div></div>`;
   $('#go').onclick=()=>{const n=$('#nm').value.trim(),c=$('#cl').value.trim(),cd=$('#cd').value.trim().toUpperCase(),h=$('#hon').checked;
-    $('#nme').textContent=n.split(/\s+/).length>=1&&n.length>=2?'':'Type your full name.';$('#cle').textContent=c?'':'Type your class.';
-    $('#cde').textContent=cd===KEY.code?'':'That code is not right. Check the board.';$('#hone').textContent=h?'':'Tick the box to continue.';
-    if(n.length<2||!c||cd!==KEY.code||!h)return;
-    S.name=n;S.cls=c;S.started=Date.now();save();loadPy().catch(()=>{});go('A')};
+    $('#nme').textContent=n.length>=2?'':'Type your full name.';$('#cle').textContent=c?'':'Type your class.';$('#cde').textContent=cd===KEY.code?'':'That code is not right. Check the board.';$('#hone').textContent=h?'':'Tick the box to continue.';
+    if(n.length<2||!c||cd!==KEY.code||!h)return;S.name=n;S.cls=c;S.started=Date.now();save();loadPy().catch(()=>{});go('A')};
   if(TEACHER)$('#prev').onclick=()=>{S.name=S.name||'Teacher preview';S.cls=S.cls||'T';S.started=S.started||Date.now();save();loadPy().catch(()=>{});go('A')};
 }
-function howTo(){return `<h3 style="margin-top:6px">How this test works</h3>
-  <ul><li>There are 5 sections, A to E. Section E is the Python practical.</li>
-  <li>Each question has a level: <span class="lv core">Core</span> everyone answers these. <span class="lv ext">Extend</span> try these next. <span class="lv chal">Challenge</span> for extra marks.</li>
-  <li>Do all the Core questions first. You can move between sections at any time.</li>
-  <li>Your answers are saved on this computer as you go. Don't close the page.</li>
-  <li>When you finish, go to <b>Submit</b> and send your test.</li></ul>`}
-
-function renderSection(id){
-  store.set('lastSec',id);
-  const s=SECTIONS.find(x=>x.id===id),idx=SECTIONS.indexOf(s);
-  const marks=s.qs.reduce((a,q)=>a+q.m,0);
-  view.innerHTML=`<div class="panel"><h2>Section ${s.id}: ${esc(s.title)}</h2><p class="muted" style="margin:0">${esc(s.intro)} ${marks} marks.</p></div><div id="qs"></div>
+function renderSection(id){store.set('lastSec',id);const s=SECTIONS.find(x=>x.id===id),idx=SECTIONS.indexOf(s);const mk=s.qs.reduce((a,q)=>a+q.m,0);
+  view.innerHTML=`<div class="glass panel"><div class="qh"><h2>Section ${s.id}: ${esc(s.title[0])}</h2>${says('s'+s.id)}</div><span class="lo" lang="lo">ພາກ ${s.id}: ${esc(s.title[1])}</span><p class="muted" style="margin:4px 0 0">${L(s.intro)} ${mk} marks.</p>
+   ${id==='E'?`<div class="steps3" aria-label="How to do the practical"><span>1 ✍️ Type your code</span><span>2 ▶️ Press Run</span><span>3 ⌨️ Answer in the black box</span></div><span class="lo" lang="lo">1 ພິມ code · 2 ກົດ Run · 3 ຕອບໃນຊ່ອງສີດຳ</span>`:''}</div><div id="qs"></div>
    <div class="btnrow">${idx>0?`<button class="btn" id="bk">Back: Section ${SECTIONS[idx-1].id}</button>`:''}<button class="btn primary" id="nx">${idx<SECTIONS.length-1?`Next: Section ${SECTIONS[idx+1].id}`:'Next: Review and submit'}</button></div>`;
   const box=$('#qs');s.qs.forEach(q=>box.appendChild(renderQ(q)));
-  $('#nx').onclick=()=>go(idx<SECTIONS.length-1?SECTIONS[idx+1].id:'submit');
-  if($('#bk'))$('#bk').onclick=()=>go(SECTIONS[idx-1].id);
-  if(id==='E')loadPy().catch(()=>{});
-}
+  $('#nx').onclick=()=>go(idx<SECTIONS.length-1?SECTIONS[idx+1].id:'submit');if($('#bk'))$('#bk').onclick=()=>go(SECTIONS[idx-1].id);if(id==='E')loadPy().catch(()=>{})}
 function locked(){return !!S.submitted&&!TEACHER}
 function keyBox(q){if(!TEACHER)return '';const k=KEY.show[q.id];return k?`<div class="key"><b>Answer:</b> ${k}</div>`:''}
+function itemHTML(q,it){const ic=it[0];if(ic.startsWith('shape'))return `<div class="item">${SHAPE[+ic.slice(5)]}<span class="muted">${L(it[1])}</span></div>`;
+  if(q.itemcode)return `<div class="item" style="display:block;width:100%"><pre class="code" style="margin:0">${hl(it[1][0])}</pre></div>`;
+  return `<div class="item">${ic?`<span class="ic" aria-hidden="true">${ic}</span>`:''}<span class="${q.mono?'mono':''}">${L(it[1])}</span></div>`}
 function renderQ(q){
-  const el=document.createElement('div');el.className='q '+q.lv;el.id='q_'+q.id;
-  const head=`<div class="qh"><span class="id">${q.id}</span><span class="lv ${q.lv}">${LV[q.lv]}</span><span class="mk">${q.m} mark${q.m>1?'s':''}</span></div><p>${q.text}</p>
-    ${q.code?`<pre class="code">${hl(q.code,q.lang)}</pre>`:''}${q.fig||''}${q.card?`<div class="msg">${q.card}</div>`:''}`;
-  const a=S.ans[q.id];const dis=locked()?'disabled':'';
+  const el=document.createElement('div');el.className='glass q '+q.lv;el.id='q_'+q.id;const a=S.ans[q.id];const dis=locked()?'disabled':'';const lv=LV[q.lv];
+  const visuals=[q.card?cardHTML(q.card):'',q.fig?FIG[q.fig]:''].filter(Boolean);
+  const head=`<div class="qh"><span class="id">${q.id}</span><span class="lv ${q.lv}">${lv[0]} ${lv[1]}</span><span class="mk">${q.m} mark${q.m>1?'s':''}</span>${says(q.id)}</div>
+   <div class="qt">${L(q.text)}</div>${q.code?`<pre class="code">${hl(q.code,q.lang)}</pre>`:''}${visuals.length?`<div class="vis">${visuals.join('')}</div>`:''}${guide(q.type)}`;
   if(q.type==='mcq'){
-    const ord=shuffleSeed(q.opts.map((_,i)=>i),q.id);
-    el.innerHTML=head+`<div class="opts">${ord.map(i=>`<button class="opt${q.mono||/^(if |[\d.]+$)/.test(q.opts[i])?' mono':''}" data-i="${i}" aria-pressed="${a===i}" ${dis}>${esc(q.opts[i])}</button>`).join('')}</div>`+keyBox(q);
+    el.innerHTML=head+`<div class="opts">${q.ord.map(i=>`<button class="opt${q.mono?' mono':''}" data-i="${i}" aria-pressed="${a===i}" ${dis}>${L(q.opts[i])}</button>`).join('')}</div>`+keyBox(q);
     $$('.opt',el).forEach(b=>b.onclick=()=>{S.ans[q.id]=+b.dataset.i;save();$$('.opt',el).forEach(x=>x.setAttribute('aria-pressed',x===b));marks()});
-  } else if(q.type==='match'){
-    const cur=Array.isArray(a)?a:[];const ord=shuffleSeed(q.opts.map((_,i)=>i),q.id+'o');
-    el.innerHTML=head+q.items.map((it,r)=>`<div class="mrow"><div class="item${q.mono?' mono':''}">${q.id==='B1'?it:(q.itemcode?`<pre class="code" style="margin:0">${hl(it)}</pre>`:esc(it))}</div><div class="mopts" role="group" aria-label="Choices for item ${r+1}">${ord.map(i=>`<button class="opt${q.mono&&!q.itemcode?' mono':''}" data-r="${r}" data-i="${i}" aria-pressed="${cur[r]===i}" ${dis}>${esc(q.opts[i])}</button>`).join('')}</div></div>`).join('')+keyBox(q);
-    $$('.opt',el).forEach(b=>b.onclick=()=>{const r=+b.dataset.r;const arr=Array.isArray(S.ans[q.id])?S.ans[q.id]:[];arr[r]=+b.dataset.i;S.ans[q.id]=arr;save();
-      $$(`.opt[data-r="${r}"]`,el).forEach(x=>x.setAttribute('aria-pressed',x===b));marks()});
-  } else if(q.type==='multi'){
-    const cur=Array.isArray(a)?a:[];
-    el.innerHTML=head+`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${cur.includes(i)}" ${dis}>${esc(o)}</button>`).join('')}</div><p class="err" id="mx_${q.id}" style="margin-top:6px"></p>`+keyBox(q);
+  }else if(q.type==='match'){const cur=Array.isArray(a)?a:[];
+    el.innerHTML=head+q.items.map((it,r)=>`<div class="mrow">${itemHTML(q,it)}<div class="mopts" role="group" aria-label="Choices for row ${r+1}">${q.oord.map(i=>`<button class="opt${q.mono?' mono':''}" data-r="${r}" data-i="${i}" aria-pressed="${cur[r]===i}" ${dis}>${L(q.opts[i])}</button>`).join('')}</div></div>`).join('')+keyBox(q);
+    $$('.opt',el).forEach(b=>b.onclick=()=>{const r=+b.dataset.r;const arr=Array.isArray(S.ans[q.id])?S.ans[q.id]:[];arr[r]=+b.dataset.i;S.ans[q.id]=arr;save();$$(`.opt[data-r="${r}"]`,el).forEach(x=>x.setAttribute('aria-pressed',x===b));marks()});
+  }else if(q.type==='multi'){const cur=Array.isArray(a)?a:[];
+    el.innerHTML=head+`<div class="opts">${q.ord.map(i=>`<button class="opt" data-i="${i}" aria-pressed="${cur.includes(i)}" ${dis}>${L(q.opts[i])}</button>`).join('')}</div><p class="err" id="mx_${q.id}" style="margin-top:6px"></p>`+keyBox(q);
     $$('.opt',el).forEach(b=>b.onclick=()=>{let arr=Array.isArray(S.ans[q.id])?S.ans[q.id].slice():[];const i=+b.dataset.i;
       if(arr.includes(i))arr=arr.filter(x=>x!==i);else{if(arr.length>=q.pick){$('#mx_'+q.id,el).textContent=`Choose only ${q.pick}. Tap one to remove it first.`;return}arr.push(i)}
       $('#mx_'+q.id,el).textContent='';S.ans[q.id]=arr;save();b.setAttribute('aria-pressed',arr.includes(i));marks()});
-  } else if(q.type==='order'){
-    const paint=()=>{const ord=S.ans[q.id]||defaultOrder(q);
-      el.innerHTML=head+`<ol class="olist">${ord.map((v,p)=>`<li><span class="n">${p+1}.</span><span class="t">${esc(q.items[v])}</span><button data-p="${p}" data-d="-1" aria-label="Move ${esc(q.items[v])} up" ${dis||p===0?'disabled':''}>▲</button><button data-p="${p}" data-d="1" aria-label="Move ${esc(q.items[v])} down" ${dis||p===ord.length-1?'disabled':''}>▼</button></li>`).join('')}</ol>`+keyBox(q);
-      $$('.olist button',el).forEach(b=>b.onclick=()=>{const ord=(S.ans[q.id]||defaultOrder(q)).slice();const p=+b.dataset.p,d=+b.dataset.d;[ord[p],ord[p+d]]=[ord[p+d],ord[p]];S.ans[q.id]=ord;save();paint();marks();
-        const nb=$(`.olist button[data-p="${p+d}"][data-d="${d}"]`,el);if(nb&&!nb.disabled)nb.focus()})};
-    paint();
-  } else if(q.type==='text'){
-    el.innerHTML=head+`<label class="tlabel" for="t_${q.id}">Your answer</label><textarea class="ans${q.pseudo?' pseudo':''}" id="t_${q.id}" placeholder="${esc(q.ph||'')}" ${dis} spellcheck="${q.pseudo?'false':'true'}">${esc(a||'')}</textarea>`+keyBox(q);
+  }else if(q.type==='order'){
+    const paint=()=>{const ord=S.ans[q.id]||q.dord;
+      el.innerHTML=head+`<ol class="olist">${ord.map((v,p)=>{const it=q.items[v];return `<li><span class="n">${p+1}.</span>${it[0]?`<span class="ic" aria-hidden="true">${it[0]}</span>`:''}<span class="t${q.mono?' mono':''}">${L(it[1])}</span><button data-p="${p}" data-d="-1" aria-label="Move up" ${dis||p===0?'disabled':''}>▲</button><button data-p="${p}" data-d="1" aria-label="Move down" ${dis||p===ord.length-1?'disabled':''}>▼</button></li>`}).join('')}</ol>`+keyBox(q);
+      $$('.olist button',el).forEach(b=>b.onclick=()=>{const ord=(S.ans[q.id]||q.dord).slice();const p=+b.dataset.p,d=+b.dataset.d;[ord[p],ord[p+d]]=[ord[p+d],ord[p]];S.ans[q.id]=ord;save();paint();marks();
+        const nb=$(`.olist button[data-p="${p+d}"][data-d="${d}"]`,el);if(nb&&!nb.disabled)nb.focus()})};paint();
+  }else if(q.type==='text'){
+    el.innerHTML=head+`<label class="tlabel" for="t_${q.id}">Your answer<span class="lo" lang="lo">ຄຳຕອບຂອງເຈົ້າ</span></label><textarea class="ans" id="t_${q.id}" placeholder="${esc(q.ph||'')}" ${dis} spellcheck="false">${esc(a||'')}</textarea>`+keyBox(q);
     const ta=$('textarea',el);ta.oninput=()=>{S.ans[q.id]=ta.value;save();marks()};
-    if(q.pseudo)ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}});
-  } else if(q.type==='code'){
-    el.innerHTML=head+`<label class="tlabel" for="c_${q.id}">Your code</label><div class="ed"><textarea id="c_${q.id}" spellcheck="false" autocapitalize="off" autocomplete="off" ${dis}>${esc(a!=null?a:q.start)}</textarea></div>
-     <div class="btnrow" style="margin-top:10px"><button class="btn small" id="r_${q.id}">Run</button>${q.copyFrom?`<button class="btn small" id="cp_${q.id}" ${dis}>Copy my ${q.copyFrom} code here</button>`:''}<button class="btn small" id="rs_${q.id}" ${dis}>Reset to the starting code</button><span class="muted" id="ld_${q.id}"></span></div>
-     <p class="err" id="ce_${q.id}"></p><div class="shell" id="sh_${q.id}" aria-live="polite"><span class="nt">Press Run to test your code. Type answers here when your program asks.</span></div>`+keyBox(q);
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}});
+  }else if(q.type==='code'){
+    el.innerHTML=head+`<label class="tlabel" for="c_${q.id}">Your code<span class="lo" lang="lo">Code ຂອງເຈົ້າ</span></label><div class="ed"><textarea id="c_${q.id}" spellcheck="false" autocapitalize="off" autocomplete="off" ${dis}>${esc(a!=null?a:q.start)}</textarea></div>
+     <div class="btnrow" style="margin-top:10px"><button class="btn small" id="r_${q.id}">▶️ Run</button>${q.copyFrom?`<button class="btn small" id="cp_${q.id}" ${dis}>Copy my ${q.copyFrom} code here</button>`:''}<button class="btn small" id="rs_${q.id}" ${dis}>Reset to the starting code</button><span class="muted" id="ld_${q.id}"></span></div>
+     <p class="err" id="ce_${q.id}"></p><div class="shell" id="sh_${q.id}" aria-live="polite"><span class="nt">Press Run to test your code. When your program asks a question, type here and press Enter.</span></div>`+keyBox(q);
     const ta=$('textarea',el);if(a==null){S.ans[q.id]=q.start;save()}
     ta.oninput=()=>{S.ans[q.id]=ta.value;save();marks()};
     ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}});
@@ -407,56 +344,42 @@ function renderQ(q){
     const sh=$('#sh_'+q.id,el);let feed=[];
     const step=async()=>{$('#ld_'+q.id,el).textContent=pyP?'Running…':'Getting Python ready…';let r;
       try{r=await pyRun(ta.value,feed.slice())}catch(e){$('#ld_'+q.id,el).textContent='';sh.innerHTML='<span class="er">Python could not load. Check the internet and press Run again. Your code is saved.</span>';return}
-      $('#ld_'+q.id,el).textContent='';
-      sh.innerHTML=r.ev.map(([t,k])=>`<span class="${k==='in'?'in':''}">${esc(t)}</span>`).join('');
+      $('#ld_'+q.id,el).textContent='';sh.innerHTML=r.ev.map(([t,k])=>`<span class="${k==='in'?'in':''}">${esc(t)}</span>`).join('');
       if(r.status==='need'){const inp=document.createElement('input');inp.setAttribute('aria-label','Type your answer and press Enter');sh.appendChild(inp);inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter'){feed.push(inp.value);step()}})}
       else if(r.status==='error')sh.insertAdjacentHTML('beforeend',`<span class="er">\n${r.line?'Error on line '+r.line+'\n':''}${esc(r.err)}</span>`);
       else sh.insertAdjacentHTML('beforeend','<span class="ok">\nProgram finished.</span>');sh.scrollTop=sh.scrollHeight};
     $('#r_'+q.id,el).onclick=()=>{feed=[];step()};
-  } else if(q.type==='note'){
-    el.innerHTML=head+`<p class="muted">Write your comments inside your E3 code above. This is marked from your E3 code.</p>`+keyBox(q);
-  }
-  return el;
-}
-
+  }else if(q.type==='note'){el.innerHTML=head+`<p class="muted">This is marked from your E3 code above.<span class="lo" lang="lo">ອັນນີ້ໃຫ້ຄະແນນຈາກ code E3 ຂ້າງເທິງ.</span></p>`+keyBox(q)}
+  return el}
 async function renderSubmit(){
-  const groups=SECTIONS.map(s=>{const todo=s.qs.filter(q=>q.type!=='note'&&!answered(q));return `<li><span>Section ${s.id}: ${esc(s.title)}</span>${todo.length?`<span class="todo">${todo.length} not answered: ${todo.map(q=>`<a href="#" data-q="${q.id}" data-s="${s.id}">${q.id}</a>`).join(', ')}</span>`:'<span class="ok">All answered ✓</span>'}</li>`}).join('');
-  view.innerHTML=`<div class="panel"><h2>Review and submit</h2><p>Check that you answered everything you can. You can't change your answers after you send.</p><ul class="sumlist">${groups}</ul>
-   ${S.submitted&&!TEACHER?'':`<label class="check"><input type="checkbox" id="sure" ${locked()?'disabled':''}><span>I have finished and I want to send my test now.</span></label><span class="err" id="suree"></span>`}
-   <div class="btnrow" id="sbtns">${S.submitted&&!TEACHER?'':'<button class="btn primary" id="send">Send my test to my teacher</button>'}<button class="btn" id="dl">Download a copy of my answers</button></div><div id="st" style="margin-top:14px"></div></div>
-   ${TEACHER?'<div class="panel tpanel" id="tmark"><h3>Teacher: auto-marks for this preview</h3><p class="muted">Working…</p></div>':''}`;
-  $$('[data-q]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.s);setTimeout(()=>{const t=$('#q_'+a.dataset.q);if(t)t.scrollIntoView({block:'start'})},50)});
+  const groups=SECTIONS.map(s=>{const todo=s.qs.filter(q=>q.type!=='note'&&!answered(q));return `<li><span>Section ${s.id}: ${esc(s.title[0])}</span>${todo.length?`<span class="todo">${todo.length} not answered: ${todo.map(q=>`<a href="#" data-q="${q.id}" data-s="${s.id}">${q.id}</a>`).join(', ')}</span>`:'<span class="ok">All answered ✓</span>'}</li>`}).join('');
+  view.innerHTML=`<div class="glass panel"><h2>Review and submit<span class="lo" lang="lo">ກວດຄືນ ແລະ ສົ່ງ</span></h2><p>Check that you answered everything you can. You can't change your answers after you send.<span class="lo" lang="lo">ກວດວ່າເຈົ້າຕອບທຸກຂໍ້ທີ່ເຮັດໄດ້. ສົ່ງແລ້ວປ່ຽນຄຳຕອບບໍ່ໄດ້.</span></p><ul class="sumlist">${groups}</ul>
+   ${S.submitted&&!TEACHER?'':`<label class="check"><input type="checkbox" id="sure"><span>I have finished and I want to send my test now.<span class="lo" lang="lo">ຂ້ອຍເຮັດແລ້ວ ແລະ ຕ້ອງການສົ່ງບົດທົດສອບດຽວນີ້.</span></span></label><span class="err" id="suree"></span>`}
+   <div class="btnrow">${S.submitted&&!TEACHER?'':'<button class="btn primary" id="send">Send my test to my teacher</button>'}<button class="btn" id="dl">Download a copy of my answers</button></div><div id="st" style="margin-top:14px"></div></div>
+   ${TEACHER?'<div class="glass panel" id="tmark"><h3>Teacher: auto-marks for this preview</h3><p class="muted">Working…</p></div>':''}`;
+  $$('[data-q]').forEach(x=>x.onclick=e=>{e.preventDefault();go(x.dataset.s);setTimeout(()=>{const t=$('#q_'+x.dataset.q);if(t)t.scrollIntoView({block:'start'})},50)});
   $('#dl').onclick=()=>download();
   if(S.submitted&&!TEACHER)$('#st').innerHTML=`<div class="sent"><h3>Your test was sent at ${new Date(S.submitted).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.</h3><p style="margin:6px 0 0">Show this screen to your teacher.</p></div>`;
   const sb=$('#send');if(sb)sb.onclick=async()=>{if(!$('#sure').checked){$('#suree').textContent='Tick the box to confirm you have finished.';return}$('#suree').textContent='';
-    sb.disabled=true;$('#st').innerHTML='<p class="muted">Marking and sending… please wait.</p>';
-    const pk=await buildPacket();
+    sb.disabled=true;$('#st').innerHTML='<p class="muted">Marking and sending… please wait.</p>';const pk=await buildPacket();
     try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(pk)});
       if(!TEACHER){S.submitted=Date.now();save()}
-      $('#st').innerHTML=`<div class="sent"><h3>Your test was sent.</h3><p style="margin:6px 0 0">Show this screen to your teacher. If your teacher asks, also press "Download a copy of my answers".</p></div>`;
-      if(!TEACHER){$('#sure').closest('label').remove();sb.remove()}else sb.disabled=false;
-    }catch(e){sb.disabled=false;$('#st').innerHTML='<p class="err">The test could not be sent. Check the internet and press Send again, or press "Download a copy of my answers" and tell your teacher.</p>'}};
-  if(TEACHER){const m=await markAll();$('#tmark').innerHTML=`<h3>Teacher: auto-marks for this preview</h3><p>Auto-marked: <b>${m.auto} / ${m.autoMax}</b>. Teacher-marked questions (A5, B4, B6, D7) add 9 more marks.</p><table><tr><th>Question</th><th>Auto mark</th></tr>${ALLQ.map(q=>`<tr><td>${q.id}</td><td>${m.res[q.id]===null||q.type==='text'?'teacher':m.res[q.id]+' / '+q.m}</td></tr>`).join('')}</table>`}
+      $('#st').innerHTML='<div class="sent"><h3>Your test was sent. ✅</h3><p style="margin:6px 0 0">Show this screen to your teacher. If your teacher asks, also press "Download a copy of my answers".</p></div>';
+      if(!TEACHER){$('#sure').closest('label').remove();sb.remove()}else sb.disabled=false}
+    catch(e){sb.disabled=false;$('#st').innerHTML='<p class="err">The test could not be sent. Check the internet and press Send again, or press "Download a copy of my answers" and tell your teacher.</p>'}};
+  if(TEACHER){const m=await markAll();$('#tmark').innerHTML=`<h3>Teacher: auto-marks for this preview</h3><p>Auto-marked: <b>${m.auto} / ${m.autoMax}</b>. B4 (3 marks) is teacher-marked.</p><table><tr><th>Question</th><th>Auto mark</th></tr>${ALLQ.map(q=>`<tr><td>${q.id}</td><td>${q.type==='text'?'teacher':m.res[q.id]+' / '+q.m}</td></tr>`).join('')}</table>`}
 }
-function ansText(q){const a=S.ans[q.id];if(a==null)return '';
-  if(q.type==='mcq')return q.opts[a];if(q.type==='match')return q.items.map((it,i)=>`${q.id==='B1'?'Shape '+(i+1):it.replace(/\n/g,' / ')} = ${a[i]!=null?q.opts[a[i]]:'(blank)'}`).join(' | ');
-  if(q.type==='multi')return a.map(i=>q.opts[i]).join(' | ');if(q.type==='order')return a.map(i=>q.items[i]).join(' > ');return String(a)}
-async function buildPacket(){
-  const m=await markAll();const p={"Year":"Y7 Term 1 Test","Name":S.name,"Class":S.cls,"Total stars":`${m.auto} / ${m.autoMax}`,
-    "Auto marks":`${m.auto} / ${m.autoMax}`,"Teacher marks still to add":"A5 /2, B4 /3, B6 /2, D7 /2",
-    "Started":S.started?new Date(S.started).toLocaleString():'',"Minutes taken":S.started?Math.round((Date.now()-S.started)/60000):''};
+function ansText(q){const a=S.ans[q.id];if(a==null)return '';if(q.type==='mcq')return q.opts[a][0];
+  if(q.type==='match')return q.items.map((it,i)=>`${it[1][0].replace(/\n/g,' / ')} = ${a[i]!=null?q.opts[a[i]][0]:'(blank)'}`).join(' | ');
+  if(q.type==='multi')return a.map(i=>q.opts[i][0]).join(' | ');if(q.type==='order')return a.map(i=>q.items[i][1][0].trim()).join(' > ');return String(a)}
+async function buildPacket(){const m=await markAll();const p={"Year":"Y7 Term 1 Test","Name":S.name,"Class":S.cls,"Total stars":`${m.auto} / ${m.autoMax}`,"Auto marks":`${m.auto} / ${m.autoMax}`,
+  "Teacher marks still to add":"B4 /3","Started":S.started?new Date(S.started).toLocaleString():'',"Minutes taken":S.started?Math.round((Date.now()-S.started)/60000):'',"Language used":store.get('lang','en')==='lo'?'English + Lao':'English'};
   SECTIONS.forEach(s=>{let st=0,sm=0;s.qs.forEach(q=>{if(q.type!=='text'){st+=m.res[q.id]||0;sm+=q.m}});p[`Section ${s.id} auto`]=`${st} / ${sm}`});
-  ALLQ.forEach(q=>{if(q.type==='note'){p[`${q.id} mark`]=m.res[q.id]+' / '+q.m;return}
-    p[`${q.id} answer`]=ansText(q);p[`${q.id} mark`]=q.type==='text'?`(teacher) / ${q.m}`:`${m.res[q.id]} / ${q.m}`});
-  return p;
-}
+  ALLQ.forEach(q=>{if(q.type==='note'){p[`${q.id} mark`]=m.res[q.id]+' / '+q.m;return}p[`${q.id} answer`]=ansText(q);p[`${q.id} mark`]=q.type==='text'?`(teacher) / ${q.m}`:`${m.res[q.id]} / ${q.m}`});return p}
 async function download(){const pk=await buildPacket();const txt=Object.entries(pk).map(([k,v])=>`${k}:\n${v}\n`).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=`Y7_Test_${(S.name||'student').replace(/\W+/g,'_')}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-
-/* ---------- clock ---------- */
-function tick(){if(!S.started||S.submitted){$('#clock').textContent='';return}const left=Math.round(MINUTES-(Date.now()-S.started)/60000);$('#clock').textContent=left>0?`${left} min left`:'Time is up: go to Submit'}
+function tick(){if(!S.started||S.submitted){$('#clock').textContent='';return}const left=Math.round(MINUTES-(Date.now()-S.started)/60000);$('#clock').textContent=left>0?`⏱ ${left} min left`:'Time is up: go to Submit'}
 setInterval(tick,20000);tick();
-
 go(S.started||TEACHER?store.get('cur','start'):'start');
 })();
 </script>
