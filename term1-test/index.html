@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y7 Term 1 Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--surface:#fff;--ink:#272d34;--soft:#56606b;--muted:#6b7480;--line:#d5dbe2;--primary:#2f5d8a;--primary-d:#244a6f;
+ --ok:#2e7350;--okbg:#e4f1e9;--bad:#9f4239;--badbg:#f7e8e6;--warnbg:#fbf3df;--code:#20252c;--core:#4f7a5a;--ext:#5b7fa6;--chal:#8a5a8f}
+*{box-sizing:border-box}
+html.s1{font-size:112.5%}html.s2{font-size:125%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:1.0625rem;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e0a23a;outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo i{font-style:normal;background:var(--primary);color:#fff;border-radius:10px;padding:6px 8px;font-size:.85rem}
+nav.secs{display:flex;gap:4px;flex-wrap:wrap}
+nav.secs button{border:0;background:none;border-radius:10px;padding:8px 11px;min-height:44px;font-weight:700;color:var(--soft)}
+nav.secs button[aria-current="step"]{background:#e3eaf2;color:var(--ink)}
+nav.secs button .d{color:var(--ok)}
+.hright{margin-left:auto;display:flex;gap:10px;align-items:center}
+.clock{font-weight:700;color:var(--soft);white-space:nowrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:6px 10px;min-height:40px;min-width:40px;font-weight:700;color:var(--soft)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:#fff}
+main{padding:22px 0 70px}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 4px}
+h3{font-size:1.1rem;margin:0}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.btn{border:2px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:12px;padding:10px 18px;font-weight:700;min-height:48px}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:40px;padding:6px 12px;font-size:.92rem}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;max-width:380px}
+.field label{font-weight:700}
+.field input{border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+.err{color:var(--bad);font-weight:700;font-size:.92rem;min-height:1.2em}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.lv{font-size:.8rem;font-weight:700;border-radius:8px;padding:3px 9px;color:#fff}
+.lv.core{background:var(--core)}.lv.ext{background:var(--ext)}.lv.chal{background:var(--chal)}
+.q{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--core);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.q.ext{border-left-color:var(--ext)}.q.chal{border-left-color:var(--chal)}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qh .id{font-weight:700}
+.qh .mk{color:var(--muted);font-size:.9rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;text-align:left;font-weight:700;min-height:50px}
+.opt[aria-pressed="true"]{border-color:var(--primary);background:#e5edf6}
+.opt.mono,.mono{font-family:Consolas,"Courier New",monospace}
+.mrow{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef1f4}
+.mrow:first-of-type{border-top:0}
+.mrow .item{font-weight:700}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mopts .opt{min-height:42px;padding:6px 12px;font-size:.95rem}
+pre.code{background:var(--code);color:#e6e9ee;border-radius:12px;padding:12px 14px;margin:10px 0 0;font:.95rem/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word}
+pre.code .k{color:#c3b5ff;font-weight:700}pre.code .s{color:#9fdcb6}pre.code .f{color:#8fd0ff}pre.code .c{color:#98a2b3}pre.code .n{color:#ffc78a}
+textarea.ans{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea.pseudo{font-family:Consolas,"Courier New",monospace}
+.tlabel{font-weight:700;display:block;margin:10px 0 4px}
+.olist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.olist li{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-weight:700;background:#fafbfc}
+.olist li .t{flex:1}
+.olist li .n{color:var(--muted);width:1.4em}
+.olist button{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:44px;min-height:40px}
+.msg{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin:10px 0}
+.flow{display:block;max-width:100%;height:auto;margin-top:8px}
+.ed{border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.ed textarea{width:100%;min-height:230px;border:0;padding:12px 14px;font:.95rem/1.6 Consolas,"Courier New",monospace;resize:vertical;tab-size:4;white-space:pre;outline:none}
+.shell{background:var(--code);color:#e6e9ee;border-radius:12px;padding:10px 14px;font:.92rem/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:70px;max-height:260px;overflow:auto;margin-top:10px;word-break:break-word}
+.shell .in{color:#8fd0ff}.shell .er{color:#ff9a9a}.shell .ok{color:#9fe3b8}.shell .nt{color:#98a2b3;font-style:italic}
+.shell input{background:transparent;border:0;border-bottom:1.5px solid #8fd0ff;color:#8fd0ff;font:inherit;width:14ch;outline:none}
+.key{display:none;margin-top:10px;background:#fff6dd;border:1.5px dashed #c99a2e;border-radius:12px;padding:10px 14px;font-size:.95rem}
+body.teacher .key{display:block}
+.tpanel{display:none}
+body.teacher .tpanel{display:block}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7}
+.sumlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.sumlist li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.sumlist .todo{color:var(--bad);font-weight:700}
+.sumlist .ok{color:var(--ok);font-weight:700}
+.sent{background:var(--okbg);border-radius:14px;padding:16px 18px}
+@media (max-width:700px){.opts{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}h1{font-size:1.5rem}.hright{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <div class="logo"><i>GIS</i><span>Y7 Term 1 Test</span></div>
+  <nav class="secs" id="nav" aria-label="Test sections"></nav>
+  <div class="hright"><span class="clock" id="clock"></span>
+    <div class="seg" role="group" aria-label="Text size"><button data-size="0" aria-label="Normal text">A</button><button data-size="1" aria-label="Bigger text">A+</button><button data-size="2" aria-label="Biggest text">A++</button></div></div>
+</div></header>
+<main class="wrap" id="view"></main>
+<script>
+(function(){
+"use strict";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwUrLnXjM_bDseaTCzHlZ_U-plyEvTrtwLpZF8KSN8JcE7ukzz4FXTJPXxul6LUSNOdzQ/exec";
+const MINUTES=70;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store={get(k,d){try{const v=localStorage.getItem('y7test_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y7test_'+k,JSON.stringify(v))}catch(e){}}};
+const TEACHER=/(^|[?&#])teacher(\b|=|$)/i.test(location.search+location.hash);
+const dec=s=>decodeURIComponent(escape(atob(s.split('').reverse().join(''))));
+const KEY=JSON.parse(dec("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"));
+const TNOTES=TEACHER?dec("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"):'';
+if(TEACHER)document.body.classList.add('teacher');
+
+/* ---------- questions ---------- */
+const LV={core:'Core',ext:'Extend',chal:'Challenge'};
+const FLOW_ITER=`<svg class="flow" width="330" height="410" viewBox="0 0 330 410" role="img" aria-label="Flowchart: Start, count = 1, OUTPUT Hip hip hooray, count = count + 1, decision count <= 3, Yes goes back to the OUTPUT, No goes to End">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56606b"/></marker></defs>
+<g font-family="Atkinson Hyperlegible,Verdana" font-size="14" font-weight="700" text-anchor="middle" fill="#272d34" stroke="#56606b" stroke-width="2">
+<rect x="110" y="10" width="110" height="38" rx="19" fill="#eef4f8"/><rect x="95" y="80" width="140" height="40" rx="4" fill="#eef4f8"/>
+<polygon points="105,150 255,150 235,196 85,196" fill="#eef4f8"/><rect x="95" y="226" width="140" height="40" rx="4" fill="#eef4f8"/>
+<polygon points="165,292 245,330 165,368 85,330" fill="#eef4f8"/><rect x="250" y="372" width="70" height="34" rx="17" fill="#eef4f8"/></g>
+<g font-family="Atkinson Hyperlegible,Verdana" font-size="14" font-weight="700" text-anchor="middle" fill="#272d34">
+<text x="165" y="34">Start</text><text x="165" y="105">count = 1</text><text x="170" y="178">OUTPUT "Hip hip hooray!"</text><text x="165" y="251">count = count + 1</text>
+<text x="165" y="335">count &lt;= 3?</text><text x="285" y="394">End</text><text x="262" y="322" font-size="13">No</text><text x="58" y="318" font-size="13">Yes</text></g>
+<g stroke="#56606b" stroke-width="2" fill="none"><path d="M165 48V78" marker-end="url(#ah)"/><path d="M165 120V148" marker-end="url(#ah)"/><path d="M165 196V224" marker-end="url(#ah)"/><path d="M165 266V290" marker-end="url(#ah)"/>
+<path d="M245 330H285V370" marker-end="url(#ah)"/><path d="M85 330H40V173H88" marker-end="url(#ah)"/></g></svg>`;
+const FLOW_BLANK=`<svg class="flow" width="400" height="390" viewBox="0 0 400 390" role="img" aria-label="Flowchart with blanks: Start, blank 1 in a parallelogram, blank 2 in a diamond, Yes leads to blank 3 in a parallelogram, No leads to OUTPUT Nice day, both lead to End">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56606b"/></marker></defs>
+<g stroke="#56606b" stroke-width="2"><rect x="95" y="10" width="110" height="38" rx="19" fill="#eef4f8"/><polygon points="90,80 230,80 210,124 70,124" fill="#fff6dd"/>
+<polygon points="150,154 236,198 150,242 64,198" fill="#fff6dd"/><polygon points="250,290 390,290 370,334 230,334" fill="#fff6dd"/><polygon points="40,290 180,290 160,334 20,334" fill="#eef4f8"/>
+<rect x="140" y="350" width="80" height="34" rx="17" fill="#eef4f8"/></g>
+<g font-family="Atkinson Hyperlegible,Verdana" font-size="15" font-weight="700" text-anchor="middle" fill="#272d34"><text x="150" y="34">Start</text><text x="150" y="107">[ 1 ]</text><text x="150" y="203">[ 2 ]</text>
+<text x="310" y="317">[ 3 ]</text><text x="100" y="317" font-size="13">OUTPUT "Nice day"</text><text x="180" y="372">End</text><text x="262" y="190" font-size="13">Yes</text><text x="80" y="262" font-size="13">No</text></g>
+<g stroke="#56606b" stroke-width="2" fill="none"><path d="M150 48V78" marker-end="url(#ah2)"/><path d="M150 124V152" marker-end="url(#ah2)"/><path d="M236 198H310V288" marker-end="url(#ah2)"/>
+<path d="M64 198H100V288" marker-end="url(#ah2)"/><path d="M310 334V367H222" marker-end="url(#ah2)"/><path d="M100 334V367H138" marker-end="url(#ah2)"/></g></svg>`;
+const SHAPES=['<svg width="120" height="46" viewBox="0 0 120 46" aria-label="Shape 1: oval"><rect x="3" y="3" width="114" height="40" rx="20" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>',
+ '<svg width="130" height="46" viewBox="0 0 130 46" aria-label="Shape 2: parallelogram"><polygon points="20,3 127,3 110,43 3,43" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>',
+ '<svg width="120" height="46" viewBox="0 0 120 46" aria-label="Shape 3: rectangle"><rect x="3" y="3" width="114" height="40" rx="3" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>',
+ '<svg width="110" height="70" viewBox="0 0 110 70" aria-label="Shape 4: diamond"><polygon points="55,3 107,35 55,67 3,35" fill="#eef4f8" stroke="#56606b" stroke-width="2.5"/></svg>'];
+
+const SECTIONS=[
+{id:'A',title:'Thinking and planning',intro:'Computational thinking and the design project.',qs:[
+ {id:'A1',lv:'core',m:4,type:'match',text:'Match each example to the thinking skill it shows.',
+  items:['Splitting a sports day into races, food and prizes','Noticing that every quiz question does the same thing: ask, check, reply','A bus map that shows only the stops','Wash the rice, soak it, steam it, serve it'],
+  opts:['Decomposition','Pattern recognition','Abstraction','Algorithm']},
+ {id:'A2',lv:'core',m:1,type:'mcq',text:'<b>Design brief:</b> "A text program that helps new GIS pupils find their way around the school."<br>What is the <b>purpose</b> of this program?',
+  opts:['To help new pupils find places in the school','To teach pupils how to type fast','To store pupils’ passwords','To play music at break time']},
+ {id:'A3',lv:'core',m:1,type:'mcq',text:'What is the <b>best</b> way to find the requirements for this program?',
+  opts:['Ask some new pupils what they need, with a short survey','Guess what new pupils want','Copy a friend’s program','Ask the computer']},
+ {id:'A4',lv:'ext',m:2,type:'order',text:'Put the steps of the design project in the right order. Use the arrows to move a step up or down.',
+  items:['Read the brief','Survey the users','Write the requirements','Plan with pseudocode and a flowchart','Build it in Python','Test every branch']},
+ {id:'A5',lv:'chal',m:2,type:'text',text:'Give one <b>competing consideration</b> (trade-off) for this program. Say which choice you would make and why.',ph:'e.g. More ... but ... I would choose ... because ...'}
+]},
+{id:'B',title:'Flowcharts and pseudocode',intro:'Shapes, tracing, iteration and designing an algorithm.',qs:[
+ {id:'B1',lv:'core',m:4,type:'match',text:'What does each flowchart shape mean?',items:SHAPES.map((s,i)=>s),
+  opts:['Start or end','Input or output','Process (do something)','Decision (yes or no)']},
+ {id:'B2',lv:'core',m:3,type:'match',text:'Trace this pseudocode. What is the output for each mark?',
+  code:'INPUT mark\nIF mark >= 80 THEN\n    OUTPUT "Excellent"\nELSE IF mark >= 50 THEN\n    OUTPUT "Pass"\nELSE\n    OUTPUT "Try again"\nEND IF',lang:'pseudo',
+  items:['mark = 85','mark = 50','mark = 49'],opts:['Excellent','Pass','Try again']},
+ {id:'B3a',lv:'core',m:1,type:'mcq',text:'Look at this flowchart. The arrow that goes back up creates which control structure?',fig:FLOW_ITER,
+  opts:['Iteration (repeat)','Selection (choose)','Sequence (in order)','Input']},
+ {id:'B3b',lv:'core',m:1,type:'mcq',text:'In the same flowchart, how many times is "Hip hip hooray!" output?',opts:['3','1','2','4']},
+ {id:'B4',lv:'core',m:3,type:'text',pseudo:1,text:'Write <b>pseudocode</b> for this algorithm:<br>Ask for the temperature. If it is 30 or more, output "Hot day". Otherwise, output "Nice day".',ph:'e.g. INPUT ...'},
+ {id:'B5',lv:'ext',m:3,type:'match',text:'Complete the flowchart for the same algorithm. Choose what goes in each blank.',fig:FLOW_BLANK,
+  items:['Blank 1','Blank 2','Blank 3'],opts:['INPUT temperature','temperature >= 30?','OUTPUT "Hot day"','END IF']},
+ {id:'B6',lv:'chal',m:2,type:'text',pseudo:1,text:'Change your pseudocode: if the temperature is below 20, output "Cool day". Use ELSE IF. Write the full new pseudocode.',ph:'e.g. INPUT ...'}
+]},
+{id:'C',title:'Reading Python',intro:'Data types, output, selection, errors and checking AI code.',qs:[
+ {id:'C1',lv:'core',m:4,type:'match',text:'What data type is each value?',items:['15','2.5','"Vientiane"','"15"'],opts:['int','float','str'],mono:1},
+ {id:'C2a',lv:'core',m:1,type:'mcq',text:'What does this print?',code:'print("3 + 4")',opts:['3 + 4','7','"3 + 4"','An error'],mono:1},
+ {id:'C2b',lv:'core',m:1,type:'mcq',text:'What does this print?',code:'name = "Mali"\nprint(f"Hi {name}!")',opts:['Hi Mali!','Hi {name}!','Hi name!','An error'],mono:1},
+ {id:'C2c',lv:'core',m:1,type:'mcq',text:'The user types 10 and then 5. What does this print?',code:'a = input("First number: ")\nb = input("Second number: ")\nprint(a + b)',opts:['105','15','a + b','10 + 5'],mono:1},
+ {id:'C2d',lv:'core',m:1,type:'mcq',text:'What does this print?',code:'x = 5\nx = 8\nprint(x)',opts:['8','5','13','58'],mono:1},
+ {id:'C3a',lv:'core',m:1,type:'mcq',text:'temp is 28. What does this print?',code:'if temp >= 35:\n    print("Very hot")\nelif temp >= 25:\n    print("Warm day")\nelse:\n    print("Cool day")',opts:['Warm day','Very hot','Cool day','Warm day and Cool day'],mono:0},
+ {id:'C3b',lv:'core',m:1,type:'mcq',text:'Same code, but temp is 40. What does it print?',opts:['Very hot','Very hot and Warm day','Warm day','Cool day']},
+ {id:'C4',lv:'ext',m:4,type:'match',text:'Each line causes an error. Choose the error it causes.',
+  items:['if score > 50','name = "Ko"\nprint(f"Hi {nmae}")','if x > 3:\nprint("Big")','age = int("seven")'],opts:['SyntaxError','IndentationError','NameError','TypeError','ValueError'],mono:1,itemcode:1},
+ {id:'C5a',lv:'chal',m:1,type:'mcq',text:'<b>Checking AI code.</b> The rule is: "Pupils aged 12 or older can join the club." An AI tool wrote this program.<br>A pupil types 12. What does it print?',
+  code:'age = int(input("How old are you? "))\nif age > 12:\n    print("You can join the club.")\nelse:\n    print("Sorry, you can\'t join yet.")',opts:['Sorry, you can\'t join yet.','You can join the club.','12','An error']},
+ {id:'C5b',lv:'chal',m:1,type:'mcq',text:'What kind of error is in the AI’s program?',opts:['A logic error: it runs but gives the wrong answer','A SyntaxError','A NameError','There is no error']},
+ {id:'C5c',lv:'chal',m:1,type:'mcq',text:'Which line fixes the AI’s program?',opts:['if age >= 12:','if age < 12:','if age = 12:','if age > 11'],mono:1}
+]},
+{id:'D',title:'Footprints, phishing and MFA',intro:'Your digital footprint, staying safe from tricks, and protecting accounts.',qs:[
+ {id:'D1',lv:'core',m:2,type:'match',text:'Is each one an active or a passive digital footprint?',items:['You post a photo of your lunch','An app saves your location while you walk'],opts:['Active','Passive']},
+ {id:'D2',lv:'core',m:1,type:'mcq',text:'Somsack posts a joke about a classmate, then deletes it after one minute. Is it gone?',
+  opts:['No, someone may have a screenshot or a copy','Yes, deleting removes it everywhere','Yes, because it was only one minute','Only if he deletes the app too']},
+ {id:'D3',lv:'core',m:3,type:'match',text:'MFA uses different kinds of proof. Which kind is each one?',items:['A password','A code sent to your phone','Your fingerprint'],opts:['Something you know','Something you have','Something you are']},
+ {id:'D4',lv:'core',m:1,type:'mcq',text:'Which one is multifactor authentication (MFA)?',opts:['A password and a code sent to your phone','A password and a security question','Two different passwords','A very long password']},
+ {id:'D5',lv:'ext',m:2,type:'multi',pick:2,text:'Read this message. Choose <b>two</b> red flags that show it is phishing.',
+  card:'<b>From:</b> GIS Student Portal &lt;portal@free-prize-mail.com&gt;<br><b>URGENT!</b> Your account will be closed TODAY. Click here and type your password to keep it: gis-login-now.net',
+  opts:['It says your account will be closed today','The link goes to a strange website','It asks you to type your password','It has the word "Portal" in it']},
+ {id:'D6',lv:'ext',m:1,type:'mcq',text:'A friend messages you: "Send me the 6-digit code you just got. It’s for a game prize!" What should you do?',
+  opts:['Don’t send it. The code is your second lock. Tell a grown-up.','Send it, because it’s a friend','Send only the first 3 numbers','Post it so everyone can help']},
+ {id:'D7',lv:'chal',m:2,type:'text',text:'Explain why MFA still protects your account even if a hacker steals your password.',ph:'e.g. The hacker would still need ...'}
+]},
+{id:'E',title:'Practical: fix, build, modify',intro:'Write and run real Python here. Press Run to test your code. Your code is saved as you type.',qs:[
+ {id:'E1',lv:'core',m:4,type:'code',text:'<b>Fix the bugs.</b> This Club finder program has 4 bugs. Fix them so it runs and gives the right reply for Monday, Wednesday and any other day.',
+  start:'# Club finder (this program has 4 bugs)\nname = input("What is your name? ")\nday = input("Which day is it? ")\nif day == "Monday"\n    print("Chess club after school.")\nelif day = "Wednesday":\n    print("Football on the field.")\nelse:\nprint("No club today.")\nprint(f"See you there, {nmae}!")'},
+ {id:'E2',lv:'core',m:6,type:'code',text:'<b>Build from pseudocode.</b> Write a Python program that does exactly this:',
+  code:'INPUT name\nINPUT score (a whole number)\nIF score >= 50 THEN\n    OUTPUT "Well done, " name ", you passed!"\nELSE\n    OUTPUT "Keep practising, " name\nEND IF',lang:'pseudo',start:'# My score checker (version 1)\n'},
+ {id:'E3',lv:'ext',m:2,type:'code',copyFrom:'E2',text:'<b>Modify it (version 2).</b> Press "Copy my E2 code here", then add a new first branch: if score is 80 or more, output "Excellent, " name "!". The other replies stay the same.',start:'# My score checker (version 2)\n'},
+ {id:'E4',lv:'chal',m:2,type:'note',text:'<b>Comments.</b> In your version 2 (E3), add at least two comments that use correct technical words. One comment must use the word <b>input</b> and one must use the word <b>selection</b>.'}
+]}
+];
+const ALLQ=SECTIONS.flatMap(s=>s.qs.map(q=>Object.assign(q,{sec:s.id})));
+
+/* ---------- state ---------- */
+const S=store.get('state',{name:'',cls:'',started:null,ans:{},submitted:null});
+const save=()=>store.set('state',S);
+function shuffleSeed(arr,seed){let a=arr.slice(),h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- settings ---------- */
+function applySize(){const sz=store.get('size',0);document.documentElement.className=sz?'s'+sz:'';$$('[data-size]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===sz))}
+$$('[data-size]').forEach(b=>b.onclick=()=>{store.set('size',+b.dataset.size);applySize()});applySize();
+
+/* ---------- code colouring ---------- */
+function hl(src,lang){
+  if(lang==='pseudo')return esc(src).replace(/\b(INPUT|OUTPUT|IF|THEN|ELSE IF|ELSE|END IF)\b/g,'<span class="k">$1</span>');
+  return src.split('\n').map(line=>{const re=/(#.*$)|(f?"(?:[^"\\]|\\.)*")|\b(if|elif|else)\b|\b(print|input|int|float)\b|\b(\d+(?:\.\d+)?)\b/g;let o='',i=0,m;
+    while((m=re.exec(line))){o+=esc(line.slice(i,m.index));if(m[1])o+=`<span class="c">${esc(m[1])}</span>`;else if(m[2])o+=`<span class="s">${esc(m[2])}</span>`;else if(m[3])o+=`<span class="k">${m[3]}</span>`;else if(m[4])o+=`<span class="f">${m[4]}</span>`;else o+=`<span class="n">${m[5]}</span>`;i=re.lastIndex}
+    return o+esc(line.slice(i))}).join('\n');
+}
+
+/* ---------- Python ---------- */
+const HARNESS=`
+import sys, json, traceback
+class _Need(Exception): pass
+class _Long(Exception): pass
+def _run(src, feed_json):
+    feed = json.loads(feed_json); ev = []
+    class W:
+        def write(self, s):
+            if s: ev.append([s, "out"])
+        def flush(self): pass
+    count = [0]
+    def tracer(f, e, a):
+        if f.f_code.co_filename == "<code>" and e == "line":
+            count[0] += 1
+            if count[0] > 100000: raise _Long()
+        return tracer
+    def inp(prompt=""):
+        prompt = str(prompt); ev.append([prompt, "out"])
+        if not feed: raise _Need(prompt)
+        v = feed.pop(0); ev.append([v + "\\n", "in"]); return v
+    status, err, line = "done", None, None
+    old = sys.stdout, sys.stderr
+    sys.stdout = W(); sys.stderr = W()
+    try:
+        code = compile(src, "<code>", "exec"); sys.settrace(tracer)
+        exec(code, {"__name__": "__main__", "input": inp})
+    except _Need: status = "need"
+    except _Long: status, err = "error", "The program ran for too long."
+    except SyntaxError as e: status, line, err = "error", e.lineno, f"{type(e).__name__}: {e.msg}"
+    except Exception as e:
+        tb = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "<code>"]
+        status, line, err = "error", (tb[-1] if tb else None), f"{type(e).__name__}: {e}"
+    finally:
+        sys.settrace(None); sys.stdout, sys.stderr = old
+    return json.dumps({"ev": ev, "status": status, "err": err, "line": line})
+`;
+let pyP=null;
+function loadPy(){if(pyP)return pyP;pyP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+  s.onload=async()=>{try{const py=await loadPyodide();py.runPython(HARNESS);res(py)}catch(e){rej(e)}};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
+  pyP.catch(()=>{pyP=null});return pyP}
+async function pyRun(src,feed){const py=await loadPy();return JSON.parse(py.globals.get('_run')(src,JSON.stringify(feed)))}
+const outText=r=>r.ev.filter(e=>e[1]==='out').map(e=>e[0]).join('');
+
+/* ---------- marking ---------- */
+async function markAll(){
+  const res={};let auto=0,autoMax=0;
+  for(const q of ALLQ){
+    const k=KEY[q.id],a=S.ans[q.id];let got=null;
+    if(q.type==='mcq'){got=(a===k)?q.m:0}
+    else if(q.type==='match'){got=0;(k||[]).forEach((v,i)=>{if(a&&a[i]===v)got++});got=Math.min(got,q.m)}
+    else if(q.type==='multi'){got=0;(a||[]).forEach(v=>{if(k.includes(v))got++});got=Math.min(got,q.m)}
+    else if(q.type==='order'){const ord=a||defaultOrder(q);const right=ord.filter((v,i)=>v===i).length;got=right===q.items.length?2:right>=4?1:0}
+    else if(q.type==='code'||q.type==='note'){got=await markCode(q)}
+    if(got!==null&&q.type!=='text'){auto+=got;autoMax+=q.m}
+    res[q.id]=got;
+  }
+  return {res,auto,autoMax};
+}
+async function runTests(src,tests){
+  let pass=0,anyErr=null;
+  for(const t of tests){let r;try{r=await pyRun(src,t.in.slice())}catch(e){return {pass:0,err:'Python did not load'}}
+    if(r.status!=='done'){anyErr=r.err||'needs more input';continue}
+    const out=outText(r);if(t.has.every(h=>out.includes(h))&&!(t.not||[]).some(n=>out.includes(n)))pass++}
+  return {pass,err:anyErr};
+}
+async function markCode(q){
+  const src=S.ans[q.id]||'';
+  if(q.id==='E1'){
+    const t=await runTests(src,KEY.E1t);if(t.pass===KEY.E1t.length)return 4;
+    let m=0;if(/if\s+day\s*==\s*"Monday"\s*:/.test(src))m++;if(/elif\s+day\s*==\s*"Wednesday"\s*:/.test(src))m++;
+    if(/else\s*:\s*\n[ \t]+print\("No club today\.?"\)/.test(src))m++;if(/\{name\}/.test(src)&&!/nmae/.test(src))m++;return Math.min(m,3);
+  }
+  if(q.id==='E2'){
+    if(!src.replace(/#.*$/gm,'').trim())return 0;
+    let m=0;const t=await runTests(src,KEY.E2t);
+    let compiled=true;try{const r=await pyRun(src,['A','1']);if(r.status==='error'&&/SyntaxError|IndentationError/.test(r.err||''))compiled=false}catch(e){}
+    if(compiled)m++;if(/int\s*\(\s*input\s*\(/.test(src))m++;m+=t.pass;if(t.pass===3&&/\{\s*name\s*\}|\+\s*name|,\s*name/.test(src))m++;return Math.min(m,6);
+  }
+  if(q.id==='E3'){if(!src.replace(/#.*$/gm,'').trim())return 0;const t=await runTests(src,KEY.E3t);return t.pass===KEY.E3t.length?2:t.pass>=2?1:0}
+  if(q.id==='E4'){const src3=S.ans.E3||'';const cm=src3.match(/#.*$/gm)||[];let m=0;if(cm.some(c=>/input/i.test(c)))m++;if(cm.some(c=>/selection/i.test(c)))m++;return m}
+  return 0;
+}
+function defaultOrder(q){return shuffleSeed(q.items.map((_,i)=>i),q.id+'x')}
+
+/* ---------- views ---------- */
+const view=$('#view');let curSec=null;
+function nav(){
+  const items=[['start','Start']].concat(SECTIONS.map(s=>[s.id,s.id])).concat([['submit','Submit']]);
+  $('#nav').innerHTML=S.started||TEACHER?items.map(([k,l])=>`<button data-go="${k}" ${curSec===k?'aria-current="step"':''} aria-label="${k==='start'?'Start':k==='submit'?'Review and submit':'Section '+k}">${l}${SECTIONS.find(s=>s.id===k)&&secDone(k)?' <span class="d">✓</span>':''}</button>`).join(''):'';
+  $$('#nav [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+function marks(){$$('#nav [data-go]').forEach(b=>{const k=b.dataset.go;if(!SECTIONS.find(s=>s.id===k))return;const has=b.querySelector('.d');const done=secDone(k);
+  if(done&&!has)b.insertAdjacentHTML('beforeend',' <span class="d">✓</span>');if(!done&&has)has.remove()})}
+function secDone(id){return SECTIONS.find(s=>s.id===id).qs.filter(q=>q.lv==='core').every(answered)}
+function answered(q){const a=S.ans[q.id];if(q.type==='note')return true;if(q.type==='code')return !!(a&&a.replace(/#.*$/gm,'').trim());if(q.type==='match')return Array.isArray(a)&&q.items.every((_,i)=>a[i]!=null);if(q.type==='multi')return Array.isArray(a)&&a.length>0;if(q.type==='order')return !!a;return a!=null&&String(a).trim()!==''}
+function go(k){curSec=k;store.set('cur',k);if(k==='start')renderStart();else if(k==='submit')renderSubmit();else renderSection(k);nav();window.scrollTo(0,0)}
+
+function renderStart(){
+  if(S.started&&!TEACHER){view.innerHTML=`<div class="panel"><h1>Year 7 Term 1 Test</h1><p>You started at ${new Date(S.started).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} as <b>${esc(S.name)}</b> (${esc(S.cls)}).</p>${howTo()}<div class="btnrow"><button class="btn primary" id="cont">Continue the test</button></div></div>`;$('#cont').onclick=()=>go(store.get('lastSec','A'));return}
+  view.innerHTML=`<div class="panel"><h1>Year 7 Term 1 Test</h1><p class="muted">Digital Technologies. 70 minutes.</p>${howTo()}</div>
+   ${TEACHER?`<div class="panel tpanel">${TNOTES}</div>`:''}
+   <div class="panel"><h2>Start the test</h2>
+    <div class="field"><label for="nm">Your full name</label><input id="nm" autocomplete="off" placeholder="e.g. Nok Saysana" maxlength="40" value="${esc(S.name)}"><span class="err" id="nme"></span></div>
+    <div class="field"><label for="cl">Class</label><input id="cl" autocomplete="off" placeholder="e.g. 7A" maxlength="6" value="${esc(S.cls)}"><span class="err" id="cle"></span></div>
+    <div class="field"><label for="cd">Test code (your teacher will tell you)</label><input id="cd" autocomplete="off" placeholder="e.g. ABCDEF" maxlength="20"><span class="err" id="cde"></span></div>
+    <label class="check"><input type="checkbox" id="hon"><span>I will work on my own and keep only this page open.</span></label><span class="err" id="hone"></span>
+    <div class="btnrow"><button class="btn primary" id="go">Start the test</button>${TEACHER?'<button class="btn" id="prev">Preview as teacher</button>':''}</div></div>`;
+  $('#go').onclick=()=>{const n=$('#nm').value.trim(),c=$('#cl').value.trim(),cd=$('#cd').value.trim().toUpperCase(),h=$('#hon').checked;
+    $('#nme').textContent=n.split(/\s+/).length>=1&&n.length>=2?'':'Type your full name.';$('#cle').textContent=c?'':'Type your class.';
+    $('#cde').textContent=cd===KEY.code?'':'That code is not right. Check the board.';$('#hone').textContent=h?'':'Tick the box to continue.';
+    if(n.length<2||!c||cd!==KEY.code||!h)return;
+    S.name=n;S.cls=c;S.started=Date.now();save();loadPy().catch(()=>{});go('A')};
+  if(TEACHER)$('#prev').onclick=()=>{S.name=S.name||'Teacher preview';S.cls=S.cls||'T';S.started=S.started||Date.now();save();loadPy().catch(()=>{});go('A')};
+}
+function howTo(){return `<h3 style="margin-top:6px">How this test works</h3>
+  <ul><li>There are 5 sections, A to E. Section E is the Python practical.</li>
+  <li>Each question has a level: <span class="lv core">Core</span> everyone answers these. <span class="lv ext">Extend</span> try these next. <span class="lv chal">Challenge</span> for extra marks.</li>
+  <li>Do all the Core questions first. You can move between sections at any time.</li>
+  <li>Your answers are saved on this computer as you go. Don't close the page.</li>
+  <li>When you finish, go to <b>Submit</b> and send your test.</li></ul>`}
+
+function renderSection(id){
+  store.set('lastSec',id);
+  const s=SECTIONS.find(x=>x.id===id),idx=SECTIONS.indexOf(s);
+  const marks=s.qs.reduce((a,q)=>a+q.m,0);
+  view.innerHTML=`<div class="panel"><h2>Section ${s.id}: ${esc(s.title)}</h2><p class="muted" style="margin:0">${esc(s.intro)} ${marks} marks.</p></div><div id="qs"></div>
+   <div class="btnrow">${idx>0?`<button class="btn" id="bk">Back: Section ${SECTIONS[idx-1].id}</button>`:''}<button class="btn primary" id="nx">${idx<SECTIONS.length-1?`Next: Section ${SECTIONS[idx+1].id}`:'Next: Review and submit'}</button></div>`;
+  const box=$('#qs');s.qs.forEach(q=>box.appendChild(renderQ(q)));
+  $('#nx').onclick=()=>go(idx<SECTIONS.length-1?SECTIONS[idx+1].id:'submit');
+  if($('#bk'))$('#bk').onclick=()=>go(SECTIONS[idx-1].id);
+  if(id==='E')loadPy().catch(()=>{});
+}
+function locked(){return !!S.submitted&&!TEACHER}
+function keyBox(q){if(!TEACHER)return '';const k=KEY.show[q.id];return k?`<div class="key"><b>Answer:</b> ${k}</div>`:''}
+function renderQ(q){
+  const el=document.createElement('div');el.className='q '+q.lv;el.id='q_'+q.id;
+  const head=`<div class="qh"><span class="id">${q.id}</span><span class="lv ${q.lv}">${LV[q.lv]}</span><span class="mk">${q.m} mark${q.m>1?'s':''}</span></div><p>${q.text}</p>
+    ${q.code?`<pre class="code">${hl(q.code,q.lang)}</pre>`:''}${q.fig||''}${q.card?`<div class="msg">${q.card}</div>`:''}`;
+  const a=S.ans[q.id];const dis=locked()?'disabled':'';
+  if(q.type==='mcq'){
+    const ord=shuffleSeed(q.opts.map((_,i)=>i),q.id);
+    el.innerHTML=head+`<div class="opts">${ord.map(i=>`<button class="opt${q.mono||/^(if |[\d.]+$)/.test(q.opts[i])?' mono':''}" data-i="${i}" aria-pressed="${a===i}" ${dis}>${esc(q.opts[i])}</button>`).join('')}</div>`+keyBox(q);
+    $$('.opt',el).forEach(b=>b.onclick=()=>{S.ans[q.id]=+b.dataset.i;save();$$('.opt',el).forEach(x=>x.setAttribute('aria-pressed',x===b));marks()});
+  } else if(q.type==='match'){
+    const cur=Array.isArray(a)?a:[];const ord=shuffleSeed(q.opts.map((_,i)=>i),q.id+'o');
+    el.innerHTML=head+q.items.map((it,r)=>`<div class="mrow"><div class="item${q.mono?' mono':''}">${q.id==='B1'?it:(q.itemcode?`<pre class="code" style="margin:0">${hl(it)}</pre>`:esc(it))}</div><div class="mopts" role="group" aria-label="Choices for item ${r+1}">${ord.map(i=>`<button class="opt${q.mono&&!q.itemcode?' mono':''}" data-r="${r}" data-i="${i}" aria-pressed="${cur[r]===i}" ${dis}>${esc(q.opts[i])}</button>`).join('')}</div></div>`).join('')+keyBox(q);
+    $$('.opt',el).forEach(b=>b.onclick=()=>{const r=+b.dataset.r;const arr=Array.isArray(S.ans[q.id])?S.ans[q.id]:[];arr[r]=+b.dataset.i;S.ans[q.id]=arr;save();
+      $$(`.opt[data-r="${r}"]`,el).forEach(x=>x.setAttribute('aria-pressed',x===b));marks()});
+  } else if(q.type==='multi'){
+    const cur=Array.isArray(a)?a:[];
+    el.innerHTML=head+`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${cur.includes(i)}" ${dis}>${esc(o)}</button>`).join('')}</div><p class="err" id="mx_${q.id}" style="margin-top:6px"></p>`+keyBox(q);
+    $$('.opt',el).forEach(b=>b.onclick=()=>{let arr=Array.isArray(S.ans[q.id])?S.ans[q.id].slice():[];const i=+b.dataset.i;
+      if(arr.includes(i))arr=arr.filter(x=>x!==i);else{if(arr.length>=q.pick){$('#mx_'+q.id,el).textContent=`Choose only ${q.pick}. Tap one to remove it first.`;return}arr.push(i)}
+      $('#mx_'+q.id,el).textContent='';S.ans[q.id]=arr;save();b.setAttribute('aria-pressed',arr.includes(i));marks()});
+  } else if(q.type==='order'){
+    const paint=()=>{const ord=S.ans[q.id]||defaultOrder(q);
+      el.innerHTML=head+`<ol class="olist">${ord.map((v,p)=>`<li><span class="n">${p+1}.</span><span class="t">${esc(q.items[v])}</span><button data-p="${p}" data-d="-1" aria-label="Move ${esc(q.items[v])} up" ${dis||p===0?'disabled':''}>▲</button><button data-p="${p}" data-d="1" aria-label="Move ${esc(q.items[v])} down" ${dis||p===ord.length-1?'disabled':''}>▼</button></li>`).join('')}</ol>`+keyBox(q);
+      $$('.olist button',el).forEach(b=>b.onclick=()=>{const ord=(S.ans[q.id]||defaultOrder(q)).slice();const p=+b.dataset.p,d=+b.dataset.d;[ord[p],ord[p+d]]=[ord[p+d],ord[p]];S.ans[q.id]=ord;save();paint();marks();
+        const nb=$(`.olist button[data-p="${p+d}"][data-d="${d}"]`,el);if(nb&&!nb.disabled)nb.focus()})};
+    paint();
+  } else if(q.type==='text'){
+    el.innerHTML=head+`<label class="tlabel" for="t_${q.id}">Your answer</label><textarea class="ans${q.pseudo?' pseudo':''}" id="t_${q.id}" placeholder="${esc(q.ph||'')}" ${dis} spellcheck="${q.pseudo?'false':'true'}">${esc(a||'')}</textarea>`+keyBox(q);
+    const ta=$('textarea',el);ta.oninput=()=>{S.ans[q.id]=ta.value;save();marks()};
+    if(q.pseudo)ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}});
+  } else if(q.type==='code'){
+    el.innerHTML=head+`<label class="tlabel" for="c_${q.id}">Your code</label><div class="ed"><textarea id="c_${q.id}" spellcheck="false" autocapitalize="off" autocomplete="off" ${dis}>${esc(a!=null?a:q.start)}</textarea></div>
+     <div class="btnrow" style="margin-top:10px"><button class="btn small" id="r_${q.id}">Run</button>${q.copyFrom?`<button class="btn small" id="cp_${q.id}" ${dis}>Copy my ${q.copyFrom} code here</button>`:''}<button class="btn small" id="rs_${q.id}" ${dis}>Reset to the starting code</button><span class="muted" id="ld_${q.id}"></span></div>
+     <p class="err" id="ce_${q.id}"></p><div class="shell" id="sh_${q.id}" aria-live="polite"><span class="nt">Press Run to test your code. Type answers here when your program asks.</span></div>`+keyBox(q);
+    const ta=$('textarea',el);if(a==null){S.ans[q.id]=q.start;save()}
+    ta.oninput=()=>{S.ans[q.id]=ta.value;save();marks()};
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}});
+    $('#rs_'+q.id,el).onclick=()=>{ta.value=q.start;ta.dispatchEvent(new Event('input'))};
+    if(q.copyFrom)$('#cp_'+q.id,el).onclick=()=>{const src=(S.ans[q.copyFrom]||'').replace('(version 1)','(version 2)');if(!src.replace(/#.*$/gm,'').trim()){$('#ce_'+q.id,el).textContent=`Your ${q.copyFrom} code is empty. Write ${q.copyFrom} first.`;return}$('#ce_'+q.id,el).textContent='';ta.value=src;ta.dispatchEvent(new Event('input'))};
+    const sh=$('#sh_'+q.id,el);let feed=[];
+    const step=async()=>{$('#ld_'+q.id,el).textContent=pyP?'Running…':'Getting Python ready…';let r;
+      try{r=await pyRun(ta.value,feed.slice())}catch(e){$('#ld_'+q.id,el).textContent='';sh.innerHTML='<span class="er">Python could not load. Check the internet and press Run again. Your code is saved.</span>';return}
+      $('#ld_'+q.id,el).textContent='';
+      sh.innerHTML=r.ev.map(([t,k])=>`<span class="${k==='in'?'in':''}">${esc(t)}</span>`).join('');
+      if(r.status==='need'){const inp=document.createElement('input');inp.setAttribute('aria-label','Type your answer and press Enter');sh.appendChild(inp);inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter'){feed.push(inp.value);step()}})}
+      else if(r.status==='error')sh.insertAdjacentHTML('beforeend',`<span class="er">\n${r.line?'Error on line '+r.line+'\n':''}${esc(r.err)}</span>`);
+      else sh.insertAdjacentHTML('beforeend','<span class="ok">\nProgram finished.</span>');sh.scrollTop=sh.scrollHeight};
+    $('#r_'+q.id,el).onclick=()=>{feed=[];step()};
+  } else if(q.type==='note'){
+    el.innerHTML=head+`<p class="muted">Write your comments inside your E3 code above. This is marked from your E3 code.</p>`+keyBox(q);
+  }
+  return el;
+}
+
+async function renderSubmit(){
+  const groups=SECTIONS.map(s=>{const todo=s.qs.filter(q=>q.type!=='note'&&!answered(q));return `<li><span>Section ${s.id}: ${esc(s.title)}</span>${todo.length?`<span class="todo">${todo.length} not answered: ${todo.map(q=>`<a href="#" data-q="${q.id}" data-s="${s.id}">${q.id}</a>`).join(', ')}</span>`:'<span class="ok">All answered ✓</span>'}</li>`}).join('');
+  view.innerHTML=`<div class="panel"><h2>Review and submit</h2><p>Check that you answered everything you can. You can't change your answers after you send.</p><ul class="sumlist">${groups}</ul>
+   ${S.submitted&&!TEACHER?'':`<label class="check"><input type="checkbox" id="sure" ${locked()?'disabled':''}><span>I have finished and I want to send my test now.</span></label><span class="err" id="suree"></span>`}
+   <div class="btnrow" id="sbtns">${S.submitted&&!TEACHER?'':'<button class="btn primary" id="send">Send my test to my teacher</button>'}<button class="btn" id="dl">Download a copy of my answers</button></div><div id="st" style="margin-top:14px"></div></div>
+   ${TEACHER?'<div class="panel tpanel" id="tmark"><h3>Teacher: auto-marks for this preview</h3><p class="muted">Working…</p></div>':''}`;
+  $$('[data-q]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.s);setTimeout(()=>{const t=$('#q_'+a.dataset.q);if(t)t.scrollIntoView({block:'start'})},50)});
+  $('#dl').onclick=()=>download();
+  if(S.submitted&&!TEACHER)$('#st').innerHTML=`<div class="sent"><h3>Your test was sent at ${new Date(S.submitted).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.</h3><p style="margin:6px 0 0">Show this screen to your teacher.</p></div>`;
+  const sb=$('#send');if(sb)sb.onclick=async()=>{if(!$('#sure').checked){$('#suree').textContent='Tick the box to confirm you have finished.';return}$('#suree').textContent='';
+    sb.disabled=true;$('#st').innerHTML='<p class="muted">Marking and sending… please wait.</p>';
+    const pk=await buildPacket();
+    try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(pk)});
+      if(!TEACHER){S.submitted=Date.now();save()}
+      $('#st').innerHTML=`<div class="sent"><h3>Your test was sent.</h3><p style="margin:6px 0 0">Show this screen to your teacher. If your teacher asks, also press "Download a copy of my answers".</p></div>`;
+      if(!TEACHER){$('#sure').closest('label').remove();sb.remove()}else sb.disabled=false;
+    }catch(e){sb.disabled=false;$('#st').innerHTML='<p class="err">The test could not be sent. Check the internet and press Send again, or press "Download a copy of my answers" and tell your teacher.</p>'}};
+  if(TEACHER){const m=await markAll();$('#tmark').innerHTML=`<h3>Teacher: auto-marks for this preview</h3><p>Auto-marked: <b>${m.auto} / ${m.autoMax}</b>. Teacher-marked questions (A5, B4, B6, D7) add 9 more marks.</p><table><tr><th>Question</th><th>Auto mark</th></tr>${ALLQ.map(q=>`<tr><td>${q.id}</td><td>${m.res[q.id]===null||q.type==='text'?'teacher':m.res[q.id]+' / '+q.m}</td></tr>`).join('')}</table>`}
+}
+function ansText(q){const a=S.ans[q.id];if(a==null)return '';
+  if(q.type==='mcq')return q.opts[a];if(q.type==='match')return q.items.map((it,i)=>`${q.id==='B1'?'Shape '+(i+1):it.replace(/\n/g,' / ')} = ${a[i]!=null?q.opts[a[i]]:'(blank)'}`).join(' | ');
+  if(q.type==='multi')return a.map(i=>q.opts[i]).join(' | ');if(q.type==='order')return a.map(i=>q.items[i]).join(' > ');return String(a)}
+async function buildPacket(){
+  const m=await markAll();const p={"Year":"Y7 Term 1 Test","Name":S.name,"Class":S.cls,"Total stars":`${m.auto} / ${m.autoMax}`,
+    "Auto marks":`${m.auto} / ${m.autoMax}`,"Teacher marks still to add":"A5 /2, B4 /3, B6 /2, D7 /2",
+    "Started":S.started?new Date(S.started).toLocaleString():'',"Minutes taken":S.started?Math.round((Date.now()-S.started)/60000):''};
+  SECTIONS.forEach(s=>{let st=0,sm=0;s.qs.forEach(q=>{if(q.type!=='text'){st+=m.res[q.id]||0;sm+=q.m}});p[`Section ${s.id} auto`]=`${st} / ${sm}`});
+  ALLQ.forEach(q=>{if(q.type==='note'){p[`${q.id} mark`]=m.res[q.id]+' / '+q.m;return}
+    p[`${q.id} answer`]=ansText(q);p[`${q.id} mark`]=q.type==='text'?`(teacher) / ${q.m}`:`${m.res[q.id]} / ${q.m}`});
+  return p;
+}
+async function download(){const pk=await buildPacket();const txt=Object.entries(pk).map(([k,v])=>`${k}:\n${v}\n`).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=`Y7_Test_${(S.name||'student').replace(/\W+/g,'_')}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+/* ---------- clock ---------- */
+function tick(){if(!S.started||S.submitted){$('#clock').textContent='';return}const left=Math.round(MINUTES-(Date.now()-S.started)/60000);$('#clock').textContent=left>0?`${left} min left`:'Time is up: go to Submit'}
+setInterval(tick,20000);tick();
+
+go(S.started||TEACHER?store.get('cur','start'):'start');
+})();
+</script>
+</body>
+</html>
