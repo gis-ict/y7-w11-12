@@ -111,6 +111,8 @@ th{background:#f1f4f7}
 "use strict";
 const SHEET_URL="https://script.google.com/macros/s/AKfycbwUrLnXjM_bDseaTCzHlZ_U-plyEvTrtwLpZF8KSN8JcE7ukzz4FXTJPXxul6LUSNOdzQ/exec";
 const MINUTES=70;
+const TOTAL_MARKS=70; // 61 auto-marked + 9 teacher-marked (A5, B4, B6, D7)
+const WEIGHT=25;    // this test is worth 25% of the term grade
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const store={get(k,d){try{const v=localStorage.getItem('y7test_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y7test_'+k,JSON.stringify(v))}catch(e){}}};
@@ -214,7 +216,7 @@ const SECTIONS=[
 const ALLQ=SECTIONS.flatMap(s=>s.qs.map(q=>Object.assign(q,{sec:s.id})));
 
 /* ---------- state ---------- */
-const S=store.get('state',{name:'',cls:'',started:null,ans:{},submitted:null});
+const S=store.get('state',{name:'',cls:'',started:null,ans:{},submitted:null,pending:null,sid:null});
 const save=()=>store.set('state',S);
 function shuffleSeed(arr,seed){let a=arr.slice(),h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 
@@ -363,7 +365,7 @@ function renderSection(id){
   if($('#bk'))$('#bk').onclick=()=>go(SECTIONS[idx-1].id);
   if(id==='E')loadPy().catch(()=>{});
 }
-function locked(){return !!S.submitted&&!TEACHER}
+function locked(){return !!(S.submitted||S.pending)&&!TEACHER}
 function keyBox(q){if(!TEACHER)return '';const k=KEY.show[q.id];return k?`<div class="key"><b>Answer:</b> ${k}</div>`:''}
 function renderQ(q){
   const el=document.createElement('div');el.className='q '+q.lv;el.id='q_'+q.id;
@@ -422,34 +424,52 @@ function renderQ(q){
 async function renderSubmit(){
   const groups=SECTIONS.map(s=>{const todo=s.qs.filter(q=>q.type!=='note'&&!answered(q));return `<li><span>Section ${s.id}: ${esc(s.title)}</span>${todo.length?`<span class="todo">${todo.length} not answered: ${todo.map(q=>`<a href="#" data-q="${q.id}" data-s="${s.id}">${q.id}</a>`).join(', ')}</span>`:'<span class="ok">All answered ✓</span>'}</li>`}).join('');
   view.innerHTML=`<div class="panel"><h2>Review and submit</h2><p>Check that you answered everything you can. You can't change your answers after you send.</p><ul class="sumlist">${groups}</ul>
-   ${S.submitted&&!TEACHER?'':`<label class="check"><input type="checkbox" id="sure" ${locked()?'disabled':''}><span>I have finished and I want to send my test now.</span></label><span class="err" id="suree"></span>`}
+   ${S.submitted&&!TEACHER?'':`<label class="check"><input type="checkbox" id="sure" ${S.pending&&!TEACHER?'checked disabled':''}><span>I have finished and I want to send my test now.</span></label><span class="err" id="suree"></span>`}
    <div class="btnrow" id="sbtns">${S.submitted&&!TEACHER?'':'<button class="btn primary" id="send">Send my test to my teacher</button>'}<button class="btn" id="dl">Download a copy of my answers</button></div><div id="st" style="margin-top:14px"></div></div>
    ${TEACHER?'<div class="panel tpanel" id="tmark"><h3>Teacher: auto-marks for this preview</h3><p class="muted">Working…</p></div>':''}`;
   $$('[data-q]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.s);setTimeout(()=>{const t=$('#q_'+a.dataset.q);if(t)t.scrollIntoView({block:'start'})},50)});
   $('#dl').onclick=()=>download();
   if(S.submitted&&!TEACHER)$('#st').innerHTML=`<div class="sent"><h3>Your test was sent at ${new Date(S.submitted).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.</h3><p style="margin:6px 0 0">Show this screen to your teacher.</p></div>`;
-  const sb=$('#send');if(sb)sb.onclick=async()=>{if(!$('#sure').checked){$('#suree').textContent='Tick the box to confirm you have finished.';return}$('#suree').textContent='';
-    sb.disabled=true;$('#st').innerHTML='<p class="muted">Marking and sending… please wait.</p>';
-    const pk=await buildPacket();
-    try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(pk)});
-      if(!TEACHER){S.submitted=Date.now();save()}
-      $('#st').innerHTML=`<div class="sent"><h3>Your test was sent.</h3><p style="margin:6px 0 0">Show this screen to your teacher. If your teacher asks, also press "Download a copy of my answers".</p></div>`;
+  if(S.pending&&!S.submitted&&!TEACHER)$('#st').innerHTML='<p class="err">Not sent yet. Your answers are locked and safe on this device. The page keeps trying by itself, or press Send again.</p>';
+  const sb=$('#send');if(sb)sb.onclick=async()=>{if(!(S.pending&&!TEACHER)&&!$('#sure').checked){$('#suree').textContent='Tick the box to confirm you have finished.';return}$('#suree').textContent='';
+    sb.disabled=true;$('#st').innerHTML='<p class="muted">Marking and sending… please wait. This can take up to a minute when the whole class sends together.</p>';
+    const pk=S.pending||await buildPacket();if(!TEACHER){S.pending=pk;save()}
+    await new Promise(r=>setTimeout(r,Math.random()*1500)); // spreads out a class pressing Send together
+    const ok=await sendPacket(pk);
+    if(ok){if(!TEACHER){S.submitted=Date.now();S.pending=null;save()}
+      $('#st').innerHTML=`<div class="sent"><h3>Your test was sent and saved.</h3><p style="margin:6px 0 0">Show this screen to your teacher.</p></div>`;
       if(!TEACHER){$('#sure').closest('label').remove();sb.remove()}else sb.disabled=false;
-    }catch(e){sb.disabled=false;$('#st').innerHTML='<p class="err">The test could not be sent. Check the internet and press Send again, or press "Download a copy of my answers" and tell your teacher.</p>'}};
+    }else{sb.disabled=false;scheduleRetry();
+      $('#st').innerHTML='<p class="err">Not sent yet. Your answers are safe on this device and the page will keep trying by itself. You can also press Send again. If it still fails, press "Download a copy of my answers" and tell your teacher.</p>'}};
   if(TEACHER){const m=await markAll();$('#tmark').innerHTML=`<h3>Teacher: auto-marks for this preview</h3><p>Auto-marked: <b>${m.auto} / ${m.autoMax}</b>. Teacher-marked questions (A5, B4, B6, D7) add 9 more marks.</p><table><tr><th>Question</th><th>Auto mark</th></tr>${ALLQ.map(q=>`<tr><td>${q.id}</td><td>${m.res[q.id]===null||q.type==='text'?'teacher':m.res[q.id]+' / '+q.m}</td></tr>`).join('')}</table>`}
 }
 function ansText(q){const a=S.ans[q.id];if(a==null)return '';
   if(q.type==='mcq')return q.opts[a];if(q.type==='match')return q.items.map((it,i)=>`${q.id==='B1'?'Shape '+(i+1):it.replace(/\n/g,' / ')} = ${a[i]!=null?q.opts[a[i]]:'(blank)'}`).join(' | ');
   if(q.type==='multi')return a.map(i=>q.opts[i]).join(' | ');if(q.type==='order')return a.map(i=>q.items[i]).join(' > ');return String(a)}
 async function buildPacket(){
-  const m=await markAll();const p={"Year":"Y7 Term 1 Test","Name":S.name,"Class":S.cls,"Total stars":`${m.auto} / ${m.autoMax}`,
-    "Auto marks":`${m.auto} / ${m.autoMax}`,"Teacher marks still to add":"A5 /2, B4 /3, B6 /2, D7 /2",
+  const m=await markAll();
+  if(!S.sid){S.sid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));save()}
+  const p={"Year":"Y7 Term 1 Test","Name":S.name,"Class":S.cls,
+    "Auto marks":m.auto,"Out of":TOTAL_MARKS,"Weight %":WEIGHT,
+    "Teacher marks for":"A5 /2, B4 /3, B6 /2, D7 /2",
     "Started":S.started?new Date(S.started).toLocaleString():'',"Minutes taken":S.started?Math.round((Date.now()-S.started)/60000):''};
   SECTIONS.forEach(s=>{let st=0,sm=0;s.qs.forEach(q=>{if(q.type!=='text'){st+=m.res[q.id]||0;sm+=q.m}});p[`Section ${s.id} auto`]=`${st} / ${sm}`});
   ALLQ.forEach(q=>{if(q.type==='note'){p[`${q.id} mark`]=m.res[q.id]+' / '+q.m;return}
     p[`${q.id} answer`]=ansText(q);p[`${q.id} mark`]=q.type==='text'?`(teacher) / ${q.m}`:`${m.res[q.id]} / ${q.m}`});
+  p["Submission ID"]=S.sid;
   return p;
 }
+/* Sends and waits for the sheet to confirm. Returns true only when the row is saved. */
+async function sendPacket(pk){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),90000);
+  try{const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(pk),signal:ctl.signal});
+    const j=await r.json();return !!(j&&j.ok)}
+  catch(e){return false}finally{clearTimeout(t)}
+}
+let retryTimer=null;
+function scheduleRetry(){if(retryTimer||TEACHER)return;retryTimer=setTimeout(async()=>{retryTimer=null;if(!S.pending||S.submitted)return;
+  const ok=await sendPacket(S.pending);if(ok){S.submitted=Date.now();S.pending=null;save();if(curSec==='submit')renderSubmit()}else scheduleRetry()},15000+Math.random()*15000)}
+window.addEventListener('online',()=>{if(S.pending&&!S.submitted){clearTimeout(retryTimer);retryTimer=null;scheduleRetry()}});
 async function download(){const pk=await buildPacket();const txt=Object.entries(pk).map(([k,v])=>`${k}:\n${v}\n`).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=`Y7_Test_${(S.name||'student').replace(/\W+/g,'_')}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
@@ -458,6 +478,7 @@ function tick(){if(!S.started||S.submitted){$('#clock').textContent='';return}co
 setInterval(tick,20000);tick();
 
 go(S.started||TEACHER?store.get('cur','start'):'start');
+if(S.pending&&!S.submitted)scheduleRetry();
 })();
 </script>
 </body>
